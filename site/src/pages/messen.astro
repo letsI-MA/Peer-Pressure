@@ -82,13 +82,16 @@ import { REPO_URL, url } from '../config.ts';
         für die Messung keine Administratorrechte. Es schickt nichts ab: Die Ergebnisse landen nur auf deinem PC.
       </p>
       <div class="callout is-info">
-        <p class="callout-title">Vorabversion</p>
+        <p class="callout-title">Download</p>
         <p>
-          Ein fertiges Download-Paket folgt. Bis dahin liegt das Tool im Ordner{' '}
-          <a href={`${REPO_URL}/tree/main/tool`}><code>tool/</code></a> auf GitHub – samt Anleitung.
+          <a href={`${REPO_URL}/releases/latest/download/PeerPressure.zip`}><strong>PeerPressure.zip</strong></a>{' '}
+          (neueste Version) – enthält Skript, Anleitung und die Netz- und Spieldaten. Ältere Versionen und
+          Prüfsummen findest du unter <a href={`${REPO_URL}/releases`}>Releases</a>, den Quelltext im Ordner{' '}
+          <a href={`${REPO_URL}/tree/main/tool`}><code>tool/</code></a>.
         </p>
       </div>
       <ol>
+        <li>ZIP herunterladen und entpacken (z. B. auf den Desktop).</li>
         <li>Spiel starten und auf den Server gehen.</li>
         <li><code>PeerPressure-starten.cmd</code> doppelklicken.</li>
         <li>

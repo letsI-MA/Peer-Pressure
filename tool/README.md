@@ -12,6 +12,9 @@ wertest du im [Analyzer](https://letsI-MA.github.io/Peer-Pressure/analyzer/) aus
 
 ## Benutzung
 
+**Download:** [`PeerPressure.zip`](https://github.com/letsI-MA/Peer-Pressure/releases/latest/download/PeerPressure.zip)
+(neueste Version, mit Netz- und Spieldaten) – entpacken, fertig.
+
 1. Spiel starten und auf den Server gehen.
 2. Doppelklick auf **`PeerPressure-starten.cmd`**.
 3. Programm aus der Liste wählen (bekannte Spiele stehen oben, grün).
@@ -79,7 +82,8 @@ beide Richtungen zählt viel, Systemdienste (DNS, mDNS, SSDP …) und Web-Ports 
 ## Tests
 
 ```powershell
-Invoke-Pester .\tool\tests
+.\scripts\test-tool.ps1      # Pester-Tests (mit -Analyze zusätzlich PSScriptAnalyzer)
+.\scripts\package-tool.ps1   # Download-Paket nach dist-release\PeerPressure.zip
 ```
 
-Geschrieben für Pester 3.4 (in Windows 10/11 enthalten).
+Geschrieben für Pester 3.4 (in Windows 10/11 enthalten), läuft auch mit Pester 4.

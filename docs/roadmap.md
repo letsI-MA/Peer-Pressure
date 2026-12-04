@@ -11,7 +11,8 @@
    b. ✅ UDP (Ranges aus /data, optional pktmon mit Admin, Ressourcenmonitor-Anleitung)
 4. ✅ Daten: `networks.json` (Schwerpunkt), `games.json` (klein) + Schemas,
    Issue-Vorlagen, Contribution-Guide
-5. CI: Tests, Datenvalidierung, Deploy auf GitHub Pages
+5. ✅ CI: Tests, Datenvalidierung, Pester/PSScriptAnalyzer (Windows), Deploy auf GitHub Pages,
+   Release-ZIP des Mess-Tools per Versions-Tag
 
 ## Später (bewusst noch nicht umgesetzt)
 

@@ -30,6 +30,22 @@ npm run validate:data   # data/*.json gegen Schemas und Regeln prüfen
 Analyzer-Beispiele lassen sich direkt verlinken, z. B. `/analyzer/#beispiel=peering`
 (`ok`, `ratelimit`, `peering`, `wlan`, `noicmp`, `pathping`).
 
+Mess-Tool (Windows PowerShell):
+
+```powershell
+.\scripts\test-tool.ps1      # Pester-Tests (mit -Analyze zusätzlich PSScriptAnalyzer)
+.\scripts\package-tool.ps1   # Download-Paket dist-release\PeerPressure.zip
+```
+
+## Automatik (GitHub Actions)
+
+- **CI** (`.github/workflows/ci.yml`) bei jedem Push und Pull Request: Datenprüfung, Typecheck,
+  Tests, Build sowie Pester und PSScriptAnalyzer unter Windows. Ein Push auf `main`
+  veröffentlicht die Webseite auf GitHub Pages, wenn alles grün ist.
+- **Release** (`.github/workflows/release.yml`) bei einem Tag wie `v0.1.0`: baut
+  `PeerPressure.zip` (Tool + Daten) und hängt es an ein GitHub-Release. Der Tag muss zur
+  Version in `tool/PeerPressure.ps1` passen.
+
 Daten beitragen: siehe [docs/daten.md](docs/daten.md) und [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lizenz
