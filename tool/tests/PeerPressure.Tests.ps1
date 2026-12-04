@@ -45,6 +45,142 @@ Describe 'Get-PPIpClass' {
     }
 }
 
+Describe 'Get-PPIpClass (Multicast)' {
+    It 'erkennt Multicast und Broadcast' {
+        Get-PPIpClass '239.255.255.250' | Should Be 'multicast'
+        Get-PPIpClass '224.0.0.251' | Should Be 'multicast'
+        Get-PPIpClass '255.255.255.255' | Should Be 'multicast'
+        Get-PPIpClass 'ff02::fb' | Should Be 'multicast'
+    }
+}
+
+# --- Hilfen fuer synthetische pcapng-Dateien -------------------------------------
+function New-TestBlock([uint32]$Type, [byte[]]$Body) {
+    $pad = (4 - ($Body.Length % 4)) % 4
+    $len = [uint32](12 + $Body.Length + $pad)
+    $ms = New-Object IO.MemoryStream
+    $w = New-Object IO.BinaryWriter $ms
+    $w.Write($Type); $w.Write($len); $w.Write($Body); $w.Write((New-Object byte[] $pad)); $w.Write($len)
+    $w.Flush(); return $ms.ToArray()
+}
+function New-TestPcapng([int[]]$LinkTypes, $Frames) {
+    # $Frames: Liste von @{ If = 0; Bytes = [byte[]] }
+    $out = New-Object Collections.Generic.List[byte]
+    $shb = [byte[]](@(0x4D, 0x3C, 0x2B, 0x1A, 1, 0, 0, 0) + @(0xFF) * 8)
+    $out.AddRange([byte[]](New-TestBlock 0x0A0D0D0A $shb))
+    foreach ($lt in $LinkTypes) {
+        $out.AddRange([byte[]](New-TestBlock 1 ([byte[]](@([byte]($lt -band 0xFF), [byte]($lt -shr 8), 0, 0) + @(0, 0, 0, 0)))))
+    }
+    foreach ($f in $Frames) {
+        $hdr = New-Object IO.MemoryStream
+        $w = New-Object IO.BinaryWriter $hdr
+        $w.Write([uint32]$f.If); $w.Write([uint32]0); $w.Write([uint32]0); $w.Write([uint32]$f.Bytes.Length); $w.Write([uint32]$f.Bytes.Length); $w.Write([byte[]]$f.Bytes); $w.Flush()
+        $out.AddRange([byte[]](New-TestBlock 6 $hdr.ToArray()))
+    }
+    return , $out.ToArray()
+}
+function New-TestIPv4Udp([byte[]]$Src, [byte[]]$Dst, [int]$SPort, [int]$DPort, [int]$Proto = 17) {
+    $ip = [byte[]](@(0x45, 0, 0, 28, 0, 0, 0, 0, 64, $Proto, 0, 0) + $Src + $Dst)
+    $udp = [byte[]]@([byte]($SPort -shr 8), [byte]($SPort -band 0xFF), [byte]($DPort -shr 8), [byte]($DPort -band 0xFF), 0, 8, 0, 0)
+    return , [byte[]]($ip + $udp)
+}
+function New-TestEthernet([byte[]]$Payload, [int]$EtherType = 0x0800, [switch]$Vlan) {
+    $mac = [byte[]](@(0) * 12)
+    $tag = if ($Vlan) { [byte[]]@(0x81, 0x00, 0x00, 0x05) } else { [byte[]]@() }
+    return , [byte[]]($mac + $tag + @([byte]($EtherType -shr 8), [byte]($EtherType -band 0xFF)) + $Payload)
+}
+
+Describe 'Read-PPPcapng' {
+    $me = [byte[]]@(192, 168, 178, 20)
+    $srv = [byte[]]@(80, 239, 145, 96)
+    $v6me = [System.Net.IPAddress]::Parse('2003:c3:2f1a:3c00::1').GetAddressBytes()
+    $v6srv = [System.Net.IPAddress]::Parse('2a01:4f8::7').GetAddressBytes()
+    $v6 = [byte[]](@(0x60, 0, 0, 0, 0, 8, 17, 64) + $v6me + $v6srv + @(0xC3, 0x50, 0x0D, 0x05, 0, 8, 0, 0))
+    $frames = @(
+        @{ If = 0; Bytes = (New-TestEthernet (New-TestIPv4Udp $me $srv 50000 55022)) }
+        @{ If = 0; Bytes = (New-TestEthernet (New-TestIPv4Udp $srv $me 55022 50000) -Vlan) }
+        @{ If = 0; Bytes = (New-TestEthernet (New-TestIPv4Udp $me $srv 50000 443 6)) }   # TCP -> ignoriert
+        @{ If = 0; Bytes = (New-TestEthernet $v6 0x86DD) }
+        @{ If = 1; Bytes = (New-TestIPv4Udp $srv $me 55022 50000) }                       # reines IP
+    )
+    $bytes = New-TestPcapng @(1, 101) $frames
+
+    It 'liest UDP-Pakete aus Ethernet (mit/ohne VLAN), IPv6 und reinem IP' {
+        $p = Read-PPPcapng $bytes
+        $p.Count | Should Be 4
+        $p[0].Src | Should Be '192.168.178.20'
+        $p[0].Dst | Should Be '80.239.145.96'
+        $p[0].DstPort | Should Be 55022
+        $p[1].SrcPort | Should Be 55022
+        $p[2].Dst | Should Be '2a01:4f8::7'
+        $p[2].DstPort | Should Be 3333
+        $p[3].Src | Should Be '80.239.145.96'
+    }
+    It 'zaehlt Pakete pro Gegenstelle und Richtung' {
+        $peers = Get-PPUdpPeers (Read-PPPcapng $bytes) @(50000)
+        $peers.Count | Should Be 2
+        $peers[0].Ip | Should Be '80.239.145.96'
+        $peers[0].Out | Should Be 1
+        $peers[0].In | Should Be 2
+    }
+    It 'bricht bei kaputten Daten nicht ab' {
+        (Read-PPPcapng ([byte[]]@(1, 2, 3))).Count | Should Be 0
+        (Read-PPPcapng ([byte[]]$bytes[0..100])).Count | Should Be 0
+    }
+}
+
+Describe 'Get-PPUdpPeers' {
+    It 'ignoriert Multicast und fremde Ports' {
+        $pk = @(
+            [pscustomobject]@{ Src = '192.168.178.20'; Dst = '239.255.255.250'; SrcPort = 50000; DstPort = 1900 }
+            [pscustomobject]@{ Src = '192.168.178.20'; Dst = '1.2.3.4'; SrcPort = 40000; DstPort = 9999 }
+        )
+        (Get-PPUdpPeers $pk @(50000)).Count | Should Be 0
+    }
+}
+
+Describe 'Get-PPUdpCandidates' {
+    $game = [pscustomobject]@{ id = 'udpgame'; name = 'UDP-Spiel'; connections = @([pscustomobject]@{ protocol = 'UDP'; ports = '7000-7999' }); servers = @() }
+    $peers = @(
+        [pscustomobject]@{ Ip = '104.21.66.83'; Port = 443; In = 40; Out = 30 }
+        [pscustomobject]@{ Ip = '1.1.1.1'; Port = 53; In = 5; Out = 5 }
+        [pscustomobject]@{ Ip = '80.239.145.96'; Port = 7100; In = 450; Out = 440 }
+        [pscustomobject]@{ Ip = '5.6.7.8'; Port = 30000; In = 0; Out = 3 }
+    )
+    It 'setzt den dauerhaften Datenstrom zum Spielport nach oben' {
+        $c = Get-PPUdpCandidates -Peers $peers -Seconds 15 -Game $game -Data $testData
+        $c[0].Ip | Should Be '80.239.145.96'
+        $c[0].Protocol | Should Be 'UDP'
+        ($c[0].Reasons -join ';') | Should Match 'passt zu UDP-Spiel'
+        ($c[0].Reasons -join ';') | Should Match 'dauerhafter Datenstrom'
+        Test-PPClearCandidate $c | Should Be $true
+    }
+    It 'stuft Systemdienste, Web-Ports und Einbahn-Verkehr ab' {
+        $c = Get-PPUdpCandidates -Peers $peers -Seconds 15 -Data $testData
+        (($c | Where-Object { $_.Port -eq 53 }).Reasons -join ';') | Should Match 'Systemdienst'
+        (($c | Where-Object { $_.Port -eq 443 }).Reasons -join ';') | Should Match 'Web-Port'
+        (($c | Where-Object { $_.Port -eq 30000 }).Reasons -join ';') | Should Match 'nur in eine Richtung'
+    }
+}
+
+Describe 'ConvertTo-PPTargets' {
+    $cands = @(
+        [pscustomobject]@{ Ip = '80.239.145.96'; Port = 7100; Protocol = 'UDP' }
+        [pscustomobject]@{ Ip = '5.6.7.8'; Port = 30000; Protocol = 'UDP' }
+    )
+    It 'uebernimmt Auswahl samt Protokoll' {
+        $t = ConvertTo-PPTargets $cands '1, 2'
+        $t.Count | Should Be 2
+        $t[1].Ip | Should Be '5.6.7.8'
+        $t[1].Protocol | Should Be 'UDP'
+    }
+    It 'nimmt bei ungueltiger Eingabe den besten Kandidaten' {
+        $t = ConvertTo-PPTargets $cands 'x'
+        $t.Count | Should Be 1
+        $t[0].Ip | Should Be '80.239.145.96'
+    }
+}
+
 Describe 'Test-PPIpInCidr' {
     It 'prueft IPv4-Netze' {
         Test-PPIpInCidr '104.21.66.83' '104.16.0.0/13' | Should Be $true

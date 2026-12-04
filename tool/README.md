@@ -4,7 +4,7 @@ Findet die Verbindung deines Spiels und misst Paketverlust, Latenz und Jitter pr
 ähnlich wie WinMTR, aber mit Hilfe bei der Wahl des richtigen Servers. Das Ergebnis
 wertest du im [Analyzer](https://letsI-MA.github.io/peerpressure/analyzer/) aus.
 
-- **Keine Adminrechte** nötig, keine Installation.
+- **Keine Adminrechte** für die Messung, keine Installation.
 - **Nichts wird automatisch verschickt.** Ergebnisse landen nur auf deinem PC.
 - Netz-Infos (Hostnamen, AS-Nummern per DNS bei Team Cymru) nur, wenn du zustimmst.
   Private Adressen werden nie nachgeschlagen.
@@ -33,6 +33,7 @@ diesen einen Aufruf und ändert keine Einstellungen.
 |--------------|------------------------------------------------------------|
 | `-Target`    | Ziel-IP(s), werden nacheinander gemessen                   |
 | `-Port`      | Spielport – für TCP-Messung, falls das Ziel keine Pings beantwortet |
+| `-Protocol`  | `TCP` (Standard) oder `UDP` – bei UDP keine TCP-Ersatzmessung |
 | `-Duration`  | Sekunden pro Ziel (Standard 300)                           |
 | `-Reference` | zusätzlich 1.1.1.1 als Vergleichsziel                      |
 | `-Lookup`    | `ask` (Standard), `yes`, `no`                              |
@@ -49,10 +50,29 @@ diesen einen Aufruf und ändert keine Einstellungen.
 
 Hostname und lokale IP deines PCs werden nie gespeichert.
 
+## UDP-Spiele
+
+Bei UDP zeigt Windows die Gegenstelle nicht an. Hat das gewählte Programm keine
+TCP-Verbindungen (oder du tippst `U` in der Kandidatenliste), bietet das Tool an:
+
+1. **Bekannte Server** des Spiels aus [`data/games.json`](../data/games.json).
+2. **Kurze Aufzeichnung mit pktmon** (in Windows 10 ab 2004 und Windows 11 enthalten),
+   nur nach ausdrücklicher Zustimmung:
+   - Windows fragt nach Adminrechten; die Aufzeichnung läuft in einem zweiten Fenster,
+     die Messung danach wieder ohne Adminrechte.
+   - Filter: nur UDP auf den lokalen Ports des Programms, 15 Sekunden,
+     je Paket nur die ersten 80 Bytes (Adressen und Ports).
+   - Die Aufzeichnung liegt kurz im Temp-Ordner und wird sofort nach der Auswertung gelöscht.
+     Übrig bleiben nur Gegenstellen (IP + Port) und Paketzahlen.
+   - Ist pktmon schon anderweitig aktiv (Aufzeichnung oder Filter), wird nichts verändert.
+   - Filter und Aufzeichnung werden auch bei Abbruch wieder entfernt.
+3. **Anleitung für den Ressourcenmonitor**, um die Adresse selbst zu finden.
+
+Die Kandidaten werden wie bei TCP mit Begründung bewertet: dauerhafter Datenstrom in
+beide Richtungen zählt viel, Systemdienste (DNS, mDNS, SSDP …) und Web-Ports wenig.
+
 ## Grenzen
 
-- **UDP-Spiele:** Windows zeigt bei UDP keine Gegenstelle an. Das Tool erklärt, wie du die
-  Server-IP im Ressourcenmonitor findest. Mehr Unterstützung folgt.
 - Router dürfen Pings drosseln – Verlust nur an einem Zwischen-Hop ist meist harmlos.
   Der Analyzer berücksichtigt das.
 

@@ -8,7 +8,7 @@
 3. Mess-Tool Phase A (PowerShell)
    a. ✅ Prozessauswahl (alle Prozesse mit Verbindungen), TCP-Heuristik, Messung,
       mehrere Ziele nacheinander, Vergleichsziel, games.json-Vorschlag
-   b. danach: UDP (Ranges aus /data, optional pktmon mit Admin, Ressourcenmonitor-Anleitung)
+   b. ✅ UDP (Ranges aus /data, optional pktmon mit Admin, Ressourcenmonitor-Anleitung)
 4. Daten: `networks.json` (Schwerpunkt), `games.json` (klein) + Schemas,
    Issue-Vorlagen, Contribution-Guide
 5. CI: Tests, Datenvalidierung, Deploy auf GitHub Pages
