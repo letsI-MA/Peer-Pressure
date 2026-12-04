@@ -77,18 +77,46 @@ import { REPO_URL, url } from '../config.ts';
       </div>
 
       <h2 id="tool">Mit dem PeerPressure-Tool (Windows)</h2>
-      <div class="callout is-warn">
-        <p class="callout-title">In Arbeit</p>
-        <p>Das Mess-Tool (ein kommentiertes PowerShell-Skript) entsteht gerade. Diese Anleitung wird ergänzt, sobald es verfügbar ist.</p>
+      <p>
+        Das Mess-Tool ist ein einzelnes, ausführlich kommentiertes PowerShell-Skript. Es braucht keine Installation und
+        für die Messung keine Administratorrechte. Es schickt nichts ab: Die Ergebnisse landen nur auf deinem PC.
+      </p>
+      <div class="callout is-info">
+        <p class="callout-title">Vorabversion</p>
+        <p>
+          Ein fertiges Download-Paket folgt. Bis dahin liegt das Tool im Ordner{' '}
+          <a href={`${REPO_URL}/tree/main/tool`}><code>tool/</code></a> auf GitHub – samt Anleitung.
+        </p>
       </div>
-      <p>Geplant ist:</p>
-      <ul>
-        <li>Alle laufenden Programme mit Netzwerkverbindungen anzeigen – bekannte Spiele mit Namen, alle anderen trotzdem wählbar.</li>
-        <li>Die wahrscheinliche Spielverbindung automatisch vorschlagen (mit Begründung) – du bestätigst.</li>
-        <li>MTR-ähnliche Messung, auf Wunsch mit Vergleichsziel, ohne Administratorrechte.</li>
-        <li>Ergebnis als Datei, die du im <a href={url('analyzer')}>Analyzer</a> auswerten kannst. Nichts wird automatisch verschickt.</li>
-      </ul>
-      <p>Den Quellcode findest du auf <a href={REPO_URL}>GitHub</a>.</p>
+      <ol>
+        <li>Spiel starten und auf den Server gehen.</li>
+        <li><code>PeerPressure-starten.cmd</code> doppelklicken.</li>
+        <li>
+          Programm aus der Liste wählen. Bekannte Spiele stehen grün ganz oben, alle anderen sind trotzdem wählbar.
+        </li>
+        <li>
+          Das Tool beobachtet die Verbindungen 10 Sekunden lang und schlägt die wahrscheinliche Spielverbindung vor,
+          jeweils mit Begründung (z. B. „ungewöhnlicher Port“, „seit 40 Min. verbunden“). Du bestätigst oder wählst eine
+          andere.
+        </li>
+        <li>
+          Messen lassen: standardmäßig 5 Minuten pro Ziel, auf Wunsch mit <code>1.1.1.1</code> als Vergleich. Mit{' '}
+          <kbd>Q</kbd> brichst du vorzeitig ab.
+        </li>
+        <li>
+          Die <code>.json</code>-Datei aus <code>Dokumente\PeerPressure</code> im <a href={url('analyzer')}>Analyzer</a>{' '}
+          öffnen. Auf Wunsch speichert das Tool zusätzlich eine anonymisierte Fassung zum Posten in Foren.
+        </li>
+      </ol>
+      <p>
+        <strong>UDP-Spiele:</strong> Hat das Programm keine TCP-Verbindungen, bietet das Tool bekannte Server aus unseren{' '}
+        <a href={url('netze-spiele')}>Daten</a>, die kurze pktmon-Aufzeichnung (siehe oben, nur nach Zustimmung) oder
+        eine Schritt-für-Schritt-Anleitung für den Ressourcenmonitor an.
+      </p>
+      <p>
+        <strong>Netz-Infos:</strong> Nur wenn du zustimmst, fragt das Tool per DNS Hostnamen und AS-Nummern der Router ab
+        (bei deinem DNS-Server und bei Team Cymru). Private Adressen werden nie abgefragt.
+      </p>
 
       <h2 id="winmtr">Mit WinMTR (Windows)</h2>
       <p>
