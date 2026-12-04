@@ -1,0 +1,18 @@
+{
+  "name": "peerpressure",
+  "private": true,
+  "type": "module",
+  "description": "Ratgeber und MTR-Analyzer bei Paketverlust durch Peering-/Routing-Probleme",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"site/tests/**/*.test.ts\"",
+    "typecheck": "tsc -p site/tsconfig.analyzer.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}

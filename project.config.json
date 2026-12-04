@@ -1,0 +1,10 @@
+{
+  "name": "PeerPressure",
+  "slug": "peerpressure",
+  "tagline": "Guter Ping, trotzdem Lags? Lass uns über Peering reden.",
+  "repo": "https://github.com/letsI-MA/peerpressure",
+  "siteUrl": "https://letsI-MA.github.io",
+  "basePath": "/peerpressure/",
+  "defaultLocale": "de",
+  "locales": ["de"]
+}

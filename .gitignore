@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+# Lokale Messergebnisse des Tools nie versehentlich committen
+tool/results/
+peerpressure-*.json
+!site/tests/fixtures/**
