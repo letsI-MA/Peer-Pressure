@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "lang": "de",
+    "skip": "Zum Inhalt springen",
+    "menu": "Menü",
+    "themeToggle": "Farbschema wechseln",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSystem": "System"
+  },
+  "nav": {
+    "home": "Start",
+    "why": "Warum Ping nicht reicht",
+    "measure": "Richtig messen",
+    "read": "MTR lesen",
+    "fix": "Was tun?",
+    "analyzer": "Analyzer",
+    "networks": "Netze & Spiele",
+    "contribute": "Mitmachen",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "source": "Quellcode"
+  },
+  "footer": {
+    "privacy": "Keine Cookies, kein Tracking. Messdaten bleiben in deinem Browser.",
+    "license": "Code: MIT · Daten: CC BY 4.0"
+  },
+  "analyzer": {
+    "inputLabel": "MTR-, WinMTR- oder pathping-Ausgabe einfügen",
+    "inputHint": "Unterstützt: WinMTR „Export TEXT“, mtr -r / -rw / -rwbz, mtr --json, Windows pathping (DE/EN) und die JSON-Datei des PeerPressure-Tools.",
+    "fileLabel": "… oder Datei wählen",
+    "fileHint": "Die Datei wird nur lokal in deinem Browser gelesen, nicht hochgeladen.",
+    "sampleLabel": "Beispiel laden",
+    "samplePlaceholder": "– Beispiel wählen –",
+    "samples": {
+      "ok": "Alles in Ordnung (WinMTR)",
+      "ratelimit": "Rate-Limiting-Falle (WinMTR)",
+      "peering": "Peering-Problem (mtr -rwbz)",
+      "wlan": "WLAN-Problem (mtr -r)",
+      "noicmp": "Ziel ohne Ping-Antwort (mtr --json)",
+      "pathping": "Peering-Problem (pathping, deutsch)"
+    },
+    "analyze": "Auswerten",
+    "clear": "Leeren",
+    "resultHeading": "Ergebnis",
+    "traceHeading": "Messung {n}: {target}",
+    "roleGame": "Gewähltes Ziel",
+    "roleReference": "Vergleichsziel",
+    "detected": "Erkanntes Format: {format}",
+    "formats": {
+      "winmtr": "WinMTR",
+      "mtr-report": "mtr (Report)",
+      "mtr-json": "mtr (JSON)",
+      "pathping": "pathping",
+      "peerpressure": "PeerPressure-Tool"
+    },
+    "chartTitle": "Verlust und Latenz pro Hop",
+    "chartDesc": "Balken: Paketverlust in Prozent. Linie: durchschnittliche Latenz in Millisekunden. Hervorgehoben: der problematische Abschnitt.",
+    "chartLoss": "Verlust %",
+    "chartLatency": "Ø Latenz ms",
+    "tableCaption": "Alle Hops im Detail",
+    "col": {
+      "hop": "Hop",
+      "host": "Host / IP",
+      "net": "Netz",
+      "loss": "Verlust",
+      "sent": "Gesendet",
+      "best": "Best",
+      "avg": "Ø",
+      "worst": "Worst",
+      "stdev": "StDev",
+      "rating": "Bewertung"
+    },
+    "hopLoss": {
+      "none": "ok",
+      "ratelimit": "Rate-Limiting (harmlos)",
+      "persistent": "anhaltender Verlust",
+      "silent": "keine Antwort"
+    },
+    "role": {
+      "home": "Heimnetz",
+      "isp": "Provider",
+      "other": "",
+      "target": "Ziel"
+    },
+    "netType": {
+      "isp": "Internetprovider",
+      "carrier": "Carrier (Transit)",
+      "cloud": "Cloud",
+      "cdn": "CDN",
+      "game": "Spiele-Netz",
+      "hoster": "Hoster",
+      "ixp": "Internet-Knoten",
+      "other": "Sonstiges"
+    },
+    "unknownNet": "einem anderen Netz",
+    "severity": {
+      "ok": "Unauffällig",
+      "info": "Hinweis",
+      "warn": "Auffällig",
+      "bad": "Deutliches Problem"
+    },
+    "verdict": {
+      "ok": {
+        "title": "Keine Auffälligkeiten",
+        "text": "Bis zum Ziel gibt es keinen anhaltenden Paketverlust und keine starken Schwankungen. Hast du trotzdem Lags? Dann miss genau dann, wenn sie auftreten – Engpässe zeigen sich oft nur abends."
+      },
+      "home": {
+        "title": "Problem im Heimnetz",
+        "text": "Das Problem beginnt schon bei deinem Router (Hop {from}) und zieht sich bis zum Ziel. Die Ursache liegt sehr wahrscheinlich bei dir zu Hause: WLAN, Repeater, Powerline, Kabel oder der Router selbst. Teste per LAN-Kabel direkt am Router."
+      },
+      "isp": {
+        "title": "Problem beim Provider",
+        "text": "Das Problem beginnt am ersten Hop deines Providers{ispName} (Hop {from}) und hält bis zum Ziel an. Das deutet auf deinen Anschluss oder das Zugangsnetz hin – ein klarer Fall für eine Störungsmeldung."
+      },
+      "handover": {
+        "title": "Problem an der Übergabe zwischen zwei Netzen",
+        "text": "Das Problem beginnt bei Hop {from}, genau beim Übergang von {fromNet} zu {toNet}, und hält bis zum Ziel an. Das ist das typische Bild eines überlasteten Übergabepunkts (Peering oder Transit). Du selbst kannst daran nichts ändern – dein Provider schon."
+      },
+      "transit": {
+        "title": "Problem in einem Netz unterwegs",
+        "text": "Das Problem beginnt bei Hop {from} innerhalb von {net} und hält bis zum Ziel an. Dieses Netz liegt zwischen deinem Provider und dem Ziel."
+      },
+      "target-network": {
+        "title": "Problem im Netz des Zielservers",
+        "text": "Das Problem beginnt bei Hop {from} im Netz des Zielservers ({net}). Wahrscheinlich liegt es beim Betreiber des Spiels/Dienstes oder dessen Hoster."
+      },
+      "unlocalized": {
+        "title": "Problem auf dem Weg zum Ziel",
+        "text": "Das Problem beginnt bei Hop {from} hinter deinem Provider und hält bis zum Ziel an. Ohne Netz-Infos lässt sich nicht genauer sagen, in welchem Netz es liegt."
+      },
+      "target-no-icmp": {
+        "title": "Ziel antwortet nicht auf Ping",
+        "text": "Der Zielserver beantwortet keine Pings (ICMP). Das ist bei Spielservern häufig und für sich allein kein Fehler. Bis zum letzten antwortenden Hop ist der Weg unauffällig. Für eine Aussage über die Verbindung selbst braucht es eine TCP- oder UDP-Messung."
+      }
+    },
+    "cause": {
+      "loss": "Auslöser: anhaltender Paketverlust von {lossPct} % am Ende der Strecke.",
+      "jitter": "Auslöser: starke Latenzschwankungen (Jitter) ab Hop {from}."
+    },
+    "finding": {
+      "persistent_loss": "Anhaltender Verlust von Hop {from} bis Hop {to}: {lossPct} % am Ende.",
+      "ratelimit": "Verlust nur an Zwischen-Hop(s) {hops}, der nicht bis zum Ziel anhält: harmlos. Diese Router beantworten Pings nur nebenbei und drosseln sie (ICMP-Rate-Limiting) – echte Daten leiten sie normal weiter.",
+      "silent_hops": "Hop {hops} antwortet gar nicht auf Pings. Da spätere Hops antworten, ist das unbedenklich.",
+      "target_no_icmp": "Das Ziel ({target}) hat auf keinen einzigen Ping geantwortet. Viele Spielserver filtern Pings. Miss mit dem PeerPressure-Tool die TCP-Verbindung oder prüfe, ob die IP stimmt.",
+      "loss_only_at_target": "Der Verlust tritt erst am Ziel selbst auf. Es kann auch sein, dass der Server Pings drosselt – eine TCP-Messung schafft Klarheit.",
+      "jitter": "Jitter {level} von Hop {from} bis zum Ziel{detail}.",
+      "jitterLevel": { "low": "gering", "medium": "erhöht", "high": "stark" },
+      "jitterStdev": " (Standardabweichung {stdev} ms)",
+      "jitterSpread": " (Spitzen bis {spread} ms über dem Durchschnitt)",
+      "home_latency": "Dein Router (Hop {hop}) antwortet langsam oder schwankend (Ø {avg} ms, max. {worst} ms). Bei WLAN ist das typisch – teste zum Vergleich per LAN-Kabel.",
+      "few_samples": "Nur {sent} Messungen – zu wenig für eine sichere Aussage. Empfohlen sind mindestens 5 Minuten (ca. {recommended} Pakete).",
+      "tcp_ok": "TCP-Verbindungsaufbau zu Port {port}: kein nennenswerter Verlust (Ø {avg} ms).",
+      "tcp_loss": "TCP-Verbindungsaufbau zu Port {port} schlug in {lossPct} % der Versuche fehl.",
+      "no_as_info": "Das Log enthält keine Netz-Infos (AS-Nummern). Mit „Netze online nachschlagen“, mtr -z oder dem PeerPressure-Tool lässt sich der Ort genauer bestimmen.",
+      "target_network": "Zielnetz: {name} ({type}).",
+      "target_network_unverified": "Die Zuordnung ist noch nicht verifiziert.",
+      "known_issue": "Bekannter Hinweis zu {network}{with}:",
+      "known_issue_with": " in Verbindung mit {other}",
+      "sources": "Quellen"
+    },
+    "lookup": {
+      "heading": "Netze online nachschlagen (optional)",
+      "text": "{count} Adresse(n) im Log lassen sich lokal keinem Netz zuordnen. Auf Wunsch fragt dein Browser dafür einmalig die öffentliche Datenbank RIPEstat des RIPE NCC (Amsterdam) ab.",
+      "whatIsSent": "Gesendet werden nur diese Router-/Server-Adressen:",
+      "neverSent": "Nie gesendet werden private Adressen, deine eigene IP und anonymisierte Hops. Ergebnisse bleiben nur im Speicher dieser Seite.",
+      "ownIpLabel": "Deine öffentliche IP (optional – wird nie gesendet, sondern ausgeschlossen und beim Anonymisieren entfernt)",
+      "consent": "Einverstanden – nachschlagen",
+      "running": "Frage RIPEstat ab …",
+      "done": "{ok} von {total} Adressen zugeordnet.",
+      "none": "Alle Adressen sind bereits zugeordnet – keine Abfrage nötig."
+    },
+    "share": {
+      "heading": "Ergebnis teilen",
+      "text": "Für Foren oder eine Störungsmeldung: Die anonymisierte Fassung entfernt Heimnetz-Adressen, Rechnernamen, deine eigene IP und die Namen der ersten Provider-Hops.",
+      "anonymize": "Anonymisieren",
+      "asText": "Als Text (für Code-Blöcke)",
+      "asMarkdown": "Als Markdown",
+      "copy": "Kopieren",
+      "copied": "Kopiert!",
+      "footer": "Ausgewertet mit {name} – {url}"
+    },
+    "error": {
+      "empty": "Bitte zuerst eine Messung einfügen oder eine Datei wählen.",
+      "unknown_format": "Das Format wurde nicht erkannt. Unterstützt sind WinMTR (Export TEXT), mtr -r / --json, pathping und das PeerPressure-Tool.",
+      "invalid": "Die Datei scheint beschädigt oder unvollständig zu sein.",
+      "no_hops": "In der Eingabe wurden keine Hop-Zeilen gefunden.",
+      "file": "Die Datei konnte nicht gelesen werden."
+    },
+    "noscript": "Der Analyzer braucht JavaScript. Alle Auswertungen laufen ausschließlich lokal in deinem Browser."
+  }
+}

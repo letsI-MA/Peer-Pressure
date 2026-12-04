@@ -4,10 +4,16 @@
   "type": "module",
   "description": "Ratgeber und MTR-Analyzer bei Paketverlust durch Peering-/Routing-Probleme",
   "license": "MIT",
+  "workspaces": [
+    "site"
+  ],
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22.23.4"
   },
   "scripts": {
+    "dev": "npm run dev -w site",
+    "build": "npm run build -w site",
+    "preview": "npm run preview -w site",
     "test": "node --test \"site/tests/**/*.test.ts\"",
     "typecheck": "tsc -p site/tsconfig.analyzer.json"
   },

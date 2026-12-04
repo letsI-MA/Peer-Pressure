@@ -1,0 +1,59 @@
+---
+import { createT } from '../i18n/index.ts';
+const t = createT('de');
+---
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  data-label-light={t('meta.themeLight')}
+  data-label-dark={t('meta.themeDark')}
+  data-label-system={t('meta.themeSystem')}
+  aria-label={t('meta.themeToggle')}
+  title={t('meta.themeToggle')}
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+  </svg>
+  <span data-theme-label>{t('meta.themeSystem')}</span>
+</button>
+
+<script>
+  // Reihenfolge beim Klicken: System -> Hell -> Dunkel -> System.
+  const KEY = 'pp-theme';
+  const order = ['system', 'light', 'dark'] as const;
+  type Mode = (typeof order)[number];
+
+  function current(): Mode {
+    const v = document.documentElement.getAttribute('data-theme');
+    return v === 'light' || v === 'dark' ? v : 'system';
+  }
+
+  function apply(mode: Mode) {
+    const root = document.documentElement;
+    try {
+      if (mode === 'system') {
+        root.removeAttribute('data-theme');
+        localStorage.removeItem(KEY);
+      } else {
+        root.setAttribute('data-theme', mode);
+        localStorage.setItem(KEY, mode);
+      }
+    } catch {
+      /* ohne Speicher gilt die Wahl nur fuer diese Seite */
+    }
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+      const label = btn.querySelector('[data-theme-label]');
+      if (label) label.textContent = btn.dataset[`label${mode[0]!.toUpperCase()}${mode.slice(1)}`] ?? mode;
+    }
+  }
+
+  apply(current());
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    btn.addEventListener('click', () => {
+      const next = order[(order.indexOf(current()) + 1) % order.length]!;
+      apply(next);
+    });
+  }
+</script>

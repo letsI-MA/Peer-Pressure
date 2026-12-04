@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    .l { fill: none; stroke: #0f766e; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .n { fill: #fff; stroke: #17222a; stroke-width: 4; }
+    @media (prefers-color-scheme: dark) {
+      .l { stroke: #2dd4bf; }
+      .n { fill: #131d22; stroke: #e2eaed; }
+    }
+  </style>
+  <path class="l" d="M11 24 L19 24 L24 32 L29 15 L34 24 L37 24" />
+  <circle class="n" cx="8" cy="24" r="6" />
+  <circle class="n" cx="40" cy="24" r="6" />
+</svg>

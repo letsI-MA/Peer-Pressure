@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { PROJECT, REPO_URL, SITE_NAME, url } from '../config.ts';
+import { createT } from '../i18n/index.ts';
+
+export type NavKey = 'home' | 'why' | 'measure' | 'read' | 'fix' | 'analyzer' | 'networks' | 'contribute' | 'imprint' | 'privacy';
+
+interface Props {
+  title: string;
+  description: string;
+  nav?: NavKey;
+  /** Suchmaschinen fernhalten (z. B. Platzhalter-Seiten). */
+  noindex?: boolean;
+}
+
+const { title, description, nav, noindex = false } = Astro.props;
+const t = createT('de');
+const fullTitle = nav === 'home' ? `${SITE_NAME} – ${PROJECT.tagline}` : `${title} – ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const mainNav: Array<{ key: NavKey; href: string; cta?: boolean }> = [
+  { key: 'why', href: url('warum-ping') },
+  { key: 'measure', href: url('messen') },
+  { key: 'read', href: url('mtr-lesen') },
+  { key: 'fix', href: url('was-tun') },
+  { key: 'networks', href: url('netze-spiele') },
+  { key: 'analyzer', href: url('analyzer'), cta: true },
+];
+const footerNav: Array<{ key: NavKey; href: string }> = [
+  { key: 'contribute', href: url('mitmachen') },
+  { key: 'imprint', href: url('impressum') },
+  { key: 'privacy', href: url('datenschutz') },
+];
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="referrer" content="no-referrer" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <script is:inline src={url('theme-init.js')}></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">{t('meta.skip')}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={url()} aria-current={nav === 'home' ? 'page' : undefined}>
+          <Logo />
+          <span>{SITE_NAME}</span>
+        </a>
+        <nav class="nav-desktop" aria-label="Hauptnavigation">
+          <ul class="nav-list">
+            {mainNav.map((item) => (
+              <li>
+                <a href={item.href} class={item.cta ? 'nav-cta' : undefined} aria-current={nav === item.key ? 'page' : undefined}>
+                  {t(`nav.${item.key}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <details class="nav-mobile">
+          <summary>{t('meta.menu')}</summary>
+          <nav aria-label="Hauptnavigation (mobil)">
+            <ul class="nav-list">
+              {[...mainNav, ...footerNav].map((item) => (
+                <li>
+                  <a href={item.href} aria-current={nav === item.key ? 'page' : undefined}>{t(`nav.${item.key}`)}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+        <ThemeToggle />
+      </div>
+    </header>
+
+    <main id="inhalt" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>{t('footer.privacy')}<br />{t('footer.license')}</p>
+        <nav aria-label="Fußzeile">
+          <ul>
+            {footerNav.map((item) => (
+              <li><a href={item.href} aria-current={nav === item.key ? 'page' : undefined}>{t(`nav.${item.key}`)}</a></li>
+            ))}
+            <li><a href={REPO_URL} rel="noopener">{t('nav.source')}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
