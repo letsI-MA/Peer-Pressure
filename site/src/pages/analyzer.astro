@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../config.ts';
+import { createT } from '../i18n/index.ts';
+
+const t = createT('de');
+const samples = ['ok', 'ratelimit', 'peering', 'wlan', 'noicmp', 'pathping'] as const;
+---
+<Base
+  title="MTR-Analyzer"
+  nav="analyzer"
+  description="WinMTR-, mtr- oder pathping-Ergebnis einfügen und verständlich auswerten lassen – komplett lokal im Browser, mit Anonymisierung zum Teilen."
+>
+  <article class="wrap page">
+    <div class="prose">
+      <p class="eyebrow">Werkzeug</p>
+      <h1>MTR-Analyzer</h1>
+      <p class="lead">
+        Füge dein Messergebnis ein. Die Auswertung läuft vollständig in deinem Browser – nichts wird hochgeladen.
+        Noch keine Messung? <a href={url('messen')}>So misst du richtig</a>.
+      </p>
+    </div>
+
+    <noscript>
+      <div class="callout is-warn"><p>{t('analyzer.noscript')}</p></div>
+    </noscript>
+
+    <form class="card analyzer-form" id="analyzer-form" novalidate>
+      <div class="field">
+        <label for="trace-input">{t('analyzer.inputLabel')}</label>
+        <textarea
+          id="trace-input"
+          name="trace"
+          rows="12"
+          spellcheck="false"
+          autocomplete="off"
+          aria-describedby="trace-hint"
+        ></textarea>
+        <p class="hint" id="trace-hint">{t('analyzer.inputHint')}</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="trace-file">{t('analyzer.fileLabel')}</label>
+          <input id="trace-file" type="file" accept=".txt,.log,.json,text/plain,application/json" aria-describedby="file-hint" />
+          <p class="hint" id="file-hint">{t('analyzer.fileHint')}</p>
+        </div>
+        <div class="field">
+          <label for="trace-sample">{t('analyzer.sampleLabel')}</label>
+          <select id="trace-sample">
+            <option value="">{t('analyzer.samplePlaceholder')}</option>
+            {samples.map((s) => <option value={s}>{t(`analyzer.samples.${s}`)}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn">{t('analyzer.analyze')}</button>
+        <button type="reset" class="btn btn-secondary">{t('analyzer.clear')}</button>
+      </div>
+      <p class="form-error" id="analyzer-error" role="alert" hidden></p>
+    </form>
+
+    <section id="analyzer-results" aria-live="polite" tabindex="-1" hidden></section>
+  </article>
+</Base>
+
+<script>
+  import { initAnalyzer } from '../scripts/analyzer-ui.ts';
+  initAnalyzer();
+</script>
