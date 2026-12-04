@@ -4,9 +4,9 @@
 
 1. ✅ Analyzer: Parser (WinMTR, mtr report/json, pathping, eigenes Tool inkl.
    Sammeldatei), Auswertung, Anonymisierung, Opt-in-Lookup (RIPEstat), Tests
-2. Webseite (Ratgeber) mit eingebundenem Analyzer; „Netze & Spiele“, „Mitmachen“
+2. ✅ Webseite (Ratgeber) mit eingebundenem Analyzer; „Netze & Spiele“, „Mitmachen“
 3. Mess-Tool Phase A (PowerShell)
-   a. Prozessauswahl (alle Prozesse mit Verbindungen), TCP-Heuristik, Messung,
+   a. ✅ Prozessauswahl (alle Prozesse mit Verbindungen), TCP-Heuristik, Messung,
       mehrere Ziele nacheinander, Vergleichsziel, games.json-Vorschlag
    b. danach: UDP (Ranges aus /data, optional pktmon mit Admin, Ressourcenmonitor-Anleitung)
 4. Daten: `networks.json` (Schwerpunkt), `games.json` (klein) + Schemas,
