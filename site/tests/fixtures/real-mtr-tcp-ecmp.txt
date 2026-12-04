@@ -1,0 +1,25 @@
+# mtr-monitor target=80.239.145.96 mode=tcp55022 trigger=timer count=300 start=2026-12-04T10:35:39+01:00
+Start: 2026-12-04T10:35:39+0100
+HOST: pc                                                                 Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1. AS???    fritz.box (192.168.178.1)                                   0.0%   300    1.7   1.1   0.6   1.8   0.2
+  2. AS3320   pcb007101.dip0.t-ipconnect.de (203.0.113.1)                 0.0%   300    5.8   6.5   4.6  49.9   4.3
+  3. AS3320   f-ed11-i.F.DE.NET.DTAG.DE (62.154.4.30)                     0.0%   300   10.7  11.2   9.7  38.5   3.0
+  4. AS1299   ffm-b5-link.ip.twelve99.net (62.115.172.70)                 0.0%   300   10.9  11.3   9.6  39.0   3.3
+  5. AS1299   62.115.141.152                                             21.0%   300  7194. 1101.  28.7 7239. 1914.7
+        62.115.114.90
+     AS1299   62.115.114.90
+        62.115.136.218
+     AS1299   62.115.136.218
+        ffm-bb1-link.ip.twelve99.net (62.115.114.88)
+     AS1299   ffm-bb1-link.ip.twelve99.net (62.115.114.88)
+        ffm-bb1-link.ip.twelve99.net (62.115.141.148)
+     AS1299   ffm-bb1-link.ip.twelve99.net (62.115.141.148)
+        ffm-bb1-link.ip.twelve99.net (62.115.136.212)
+     AS1299   ffm-bb1-link.ip.twelve99.net (62.115.136.212)
+  6. AS1299   ffm-b11-link.ip.twelve99.net (62.115.124.119)               2.0%   300   11.3 264.5  10.4 7211. 958.6
+        ffm-b11-link.ip.twelve99.net (62.115.124.117)
+     AS1299   ffm-b11-link.ip.twelve99.net (62.115.124.117)
+  7. AS1299   squareenix-ic-369631.ip.twelve99-cust.net (80.239.195.85)   0.0%   300   11.0  11.4  10.3  44.2   2.6
+  8. AS1299   80.239.145.241                                              0.0%   300   11.2 221.0  10.4 4110. 527.8
+  9. AS1299   80.239.145.96                                               0.0%   300   10.6  11.0   9.9  46.0   2.6
+# mtr exit=0 end=2026-12-04T10:40:45+01:00

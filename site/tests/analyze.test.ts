@@ -52,6 +52,30 @@ describe('Fall: Rate-Limiting-Falle', () => {
     assert.equal(a.hops[4]!.loss, 'ratelimit');
     assert.equal(a.hops[6]!.loss, 'none');
   });
+
+  test('echte Messung (mtr, ICMP): 17 % und 46 % an Zwischen-Hops, Ziel 0 %', () => {
+    const a = run('real-mtr-ratelimit.txt');
+    assert.equal(a.verdict, 'ok');
+    assert.equal(a.loss, null);
+    assert.deepEqual(finding(a, 'ratelimit')?.hops, [6, 8]);
+    assert.equal(a.isp?.asn, 3320);
+    assert.equal(a.hops[0]!.role, 'home');
+    assert.equal(a.hops.at(-1)!.role, 'target');
+  });
+
+  test('echte Messung (mtr --tcp): Mehrwege-Zeilen und abgeschnittene Werte', () => {
+    const t = parseTrace(fixture('real-mtr-tcp-ecmp.txt'));
+    assert.equal(t.hops.length, 9); // Zusatzzeilen ohne Hop-Nummer sind keine eigenen Hops
+    assert.equal(t.sourceHost, 'pc');
+    const h5 = t.hops[4]!;
+    assert.equal(h5.ip, '62.115.141.152');
+    assert.equal(h5.lossPct, 21);
+    assert.equal(h5.avg, 1101); // "1101." (mtr kuerzt breite Werte)
+    assert.equal(h5.worst, 7239);
+    const a = analyze(t, { networks });
+    assert.equal(a.verdict, 'ok');
+    assert.deepEqual(finding(a, 'ratelimit')?.hops, [5, 6]);
+  });
 });
 
 describe('Fall: Heimnetz / WLAN', () => {

@@ -10,6 +10,8 @@ describe('Formaterkennung', () => {
     ['winmtr-ratelimit.txt', 'winmtr'],
     ['mtr-rwbz-peering.txt', 'mtr-report'],
     ['mtr-r-wlan.txt', 'mtr-report'],
+    ['real-mtr-ratelimit.txt', 'mtr-report'],
+    ['real-mtr-tcp-ecmp.txt', 'mtr-report'],
     ['mtr-json-ok.json', 'mtr-json'],
     ['mtr-json-no-icmp.json', 'mtr-json'],
     ['pathping-de-peering.txt', 'pathping'],
