@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/letsI-MA/peerpressure/data/schema/games.schema.json",
+  "$id": "https://github.com/letsI-MA/Peer-Pressure/data/schema/games.schema.json",
   "title": "PeerPressure: Spiele & Dienste",
   "description": "Zusatzinfos zu Spielen (Programmnamen, Ports, Server, Netze). Siehe docs/daten.md.",
   "type": "object",

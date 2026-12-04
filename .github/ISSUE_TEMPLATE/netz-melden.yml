@@ -9,7 +9,7 @@ body:
         Wir nehmen nur Angaben mit **nachprüfbarer Quelle** auf. Aussagen über Probleme einzelner Anbieter
         (z. B. überlastete Übergänge) brauchen eine öffentliche Quelle – etwa eine Stellungnahme des Anbieters,
         eine Störungsmeldung oder einen Bericht der Fachpresse. Eigene Messungen allein reichen dafür nicht.
-        Regeln: [docs/daten.md](https://github.com/letsI-MA/peerpressure/blob/main/docs/daten.md)
+        Regeln: [docs/daten.md](https://github.com/letsI-MA/Peer-Pressure/blob/main/docs/daten.md)
   - type: dropdown
     id: kind
     attributes:

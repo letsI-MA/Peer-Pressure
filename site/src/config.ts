@@ -7,7 +7,7 @@ import project from '../../project.config.json';
 export const PROJECT = project;
 export const SITE_NAME: string = project.name;
 
-/** Pfad innerhalb der Seite inkl. Basis-Pfad (GitHub Pages: /peerpressure/). */
+/** Pfad innerhalb der Seite inkl. Basis-Pfad (GitHub Pages: /Peer-Pressure/). */
 export function url(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const p = path.replace(/^\//, '');

@@ -8,7 +8,7 @@ body:
       value: |
         Danke! Das Mess-Tool erstellt dir auf Wunsch einen fertigen Vorschlag (`spiel-vorschlag-….json` in `Dokumente\PeerPressure`).
         **Bitte keine eigene IP-Adresse, keinen Rechnernamen und keine Kontodaten einfügen.**
-        Regeln: [docs/daten.md](https://github.com/letsI-MA/peerpressure/blob/main/docs/daten.md)
+        Regeln: [docs/daten.md](https://github.com/letsI-MA/Peer-Pressure/blob/main/docs/daten.md)
   - type: input
     id: name
     attributes:

@@ -2,9 +2,9 @@
   "name": "PeerPressure",
   "slug": "peerpressure",
   "tagline": "Guter Ping, trotzdem Lags? Lass uns über Peering reden.",
-  "repo": "https://github.com/letsI-MA/peerpressure",
+  "repo": "https://github.com/letsI-MA/Peer-Pressure",
   "siteUrl": "https://letsI-MA.github.io",
-  "basePath": "/peerpressure/",
+  "basePath": "/Peer-Pressure/",
   "defaultLocale": "de",
   "locales": ["de"]
 }

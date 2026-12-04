@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/letsI-MA/peerpressure/data/schema/networks.schema.json",
+  "$id": "https://github.com/letsI-MA/Peer-Pressure/data/schema/networks.schema.json",
   "title": "PeerPressure: Netze",
   "description": "Netze (AS) mit Erkennungsmerkmalen, Hinweisen und Quellen. Siehe docs/daten.md.",
   "type": "object",

@@ -20,7 +20,7 @@ Voraussetzung: Node.js ≥ 22.18 (führt TypeScript direkt aus).
 
 ```sh
 npm install
-npm run dev       # Webseite lokal: http://localhost:4321/peerpressure/
+npm run dev       # Webseite lokal: http://localhost:4321/Peer-Pressure/
 npm run build     # statischer Build nach site/dist
 npm test          # Parser-, Analyse- und Datentests
 npm run typecheck

@@ -2,7 +2,7 @@
 
 Findet die Verbindung deines Spiels und misst Paketverlust, Latenz und Jitter pro Hop –
 ähnlich wie WinMTR, aber mit Hilfe bei der Wahl des richtigen Servers. Das Ergebnis
-wertest du im [Analyzer](https://letsI-MA.github.io/peerpressure/analyzer/) aus.
+wertest du im [Analyzer](https://letsI-MA.github.io/Peer-Pressure/analyzer/) aus.
 
 - **Keine Adminrechte** für die Messung, keine Installation.
 - **Nichts wird automatisch verschickt.** Ergebnisse landen nur auf deinem PC.

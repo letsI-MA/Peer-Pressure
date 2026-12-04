@@ -87,8 +87,8 @@ function Get-PPConfig {
     $cfg = [ordered]@{
         name     = 'PeerPressure'
         siteUrl  = 'https://letsI-MA.github.io'
-        basePath = '/peerpressure/'
-        repo     = 'https://github.com/letsI-MA/peerpressure'
+        basePath = '/Peer-Pressure/'
+        repo     = 'https://github.com/letsI-MA/Peer-Pressure'
     }
     foreach ($p in @((Join-Path $PSScriptRoot 'project.config.json'), (Join-Path $PSScriptRoot '..\project.config.json'))) {
         if (Test-Path $p) {
