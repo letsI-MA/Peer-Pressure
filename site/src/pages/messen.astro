@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { REPO_URL, url } from '../config.ts';
+import ToolDownload from '../components/ToolDownload.astro';
+import { url } from '../config.ts';
 ---
 <Base
   title="So misst du richtig"
@@ -15,6 +16,8 @@ import { REPO_URL, url } from '../config.ts';
         Eine gute Messung braucht drei Dinge: die richtige Ziel-IP, genug Zeit und den richtigen Moment. Hier erfährst
         du, wie du alle drei hinbekommst – unter Windows, Linux und macOS.
       </p>
+
+      <ToolDownload />
 
       <nav class="toc" aria-label="Inhalt dieser Seite">
         <strong>Auf dieser Seite</strong>
@@ -81,15 +84,9 @@ import { REPO_URL, url } from '../config.ts';
         Das Mess-Tool ist ein einzelnes, ausführlich kommentiertes PowerShell-Skript. Es braucht keine Installation und
         für die Messung keine Administratorrechte. Es schickt nichts ab: Die Ergebnisse landen nur auf deinem PC.
       </p>
-      <div class="callout is-info">
-        <p class="callout-title">Download</p>
-        <p>
-          <a href={`${REPO_URL}/releases/latest/download/PeerPressure.zip`}><strong>PeerPressure.zip</strong></a>{' '}
-          (neueste Version) – enthält Skript, Anleitung und die Netz- und Spieldaten. Ältere Versionen und
-          Prüfsummen findest du unter <a href={`${REPO_URL}/releases`}>Releases</a>, den Quelltext im Ordner{' '}
-          <a href={`${REPO_URL}/tree/main/tool`}><code>tool/</code></a>.
-        </p>
-      </div>
+      <ToolDownload variant="compact">
+        <strong>PeerPressure.zip</strong> – Skript, Anleitung und Netz-/Spieldaten in einem Paket.
+      </ToolDownload>
       <ol>
         <li>ZIP herunterladen und entpacken (z. B. auf den Desktop).</li>
         <li>Spiel starten und auf den Server gehen.</li>

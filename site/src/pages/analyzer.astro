@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ToolDownload from '../components/ToolDownload.astro';
 import { url } from '../config.ts';
 import { createT } from '../i18n/index.ts';
 
@@ -17,8 +18,9 @@ const samples = ['ok', 'ratelimit', 'peering', 'wlan', 'noicmp', 'pathping'] as 
       <h1>MTR-Analyzer</h1>
       <p class="lead">
         Füge dein Messergebnis ein. Die Auswertung läuft vollständig in deinem Browser – nichts wird hochgeladen.
-        Noch keine Messung? <a href={url('messen')}>So misst du richtig</a>.
+        Wie du misst, steht unter <a href={url('messen')}>So misst du richtig</a>.
       </p>
+      <ToolDownload variant="compact" />
     </div>
 
     <noscript>

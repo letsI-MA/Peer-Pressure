@@ -865,3 +865,76 @@ input[type='file'] {
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
 }
+
+/* Download-Block fuer das Mess-Tool */
+.btn-large {
+  padding: 0.9rem 1.6rem;
+  font-size: 1.1rem;
+}
+.tool-download {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  align-items: center;
+  margin: 2rem 0;
+  padding: 1.5rem 1.75rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+@media (max-width: 52rem) {
+  .tool-download {
+    grid-template-columns: 1fr;
+  }
+}
+.tool-download h2,
+.tool-download h3 {
+  margin: 0.3rem 0 0.5rem;
+}
+.tool-download p {
+  margin: 0.4rem 0;
+}
+.tool-download-facts {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+.tool-download-facts li::marker {
+  color: var(--accent);
+}
+.tool-download-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+.tool-download-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.tool-download-compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+.tool-download-compact p {
+  margin: 0;
+}
+.btn-large {
+  white-space: nowrap;
+}
+/* In schmalen Textspalten (Seiten mit .prose) einspaltig, Button links */
+.prose .tool-download {
+  grid-template-columns: 1fr;
+}
+.prose .tool-download-action {
+  align-items: flex-start;
+  text-align: left;
+}

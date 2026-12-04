@@ -1,0 +1,58 @@
+---
+/**
+ * Download-Hinweis fuer das Mess-Tool.
+ *  - variant="band":    hervorgehobener Block mit Vorteilen und grossem Button (Start, Messen)
+ *  - variant="compact": eine Zeile mit Button (z. B. im Analyzer); eigener Text als Slot moeglich
+ * Die Versionsnummer wird beim Bauen direkt aus tool/PeerPressure.ps1 gelesen.
+ */
+import ps1 from '../../../tool/PeerPressure.ps1?raw';
+import { TOOL_DOWNLOAD_URL, REPO_URL, url } from '../config.ts';
+
+interface Props {
+  variant?: 'band' | 'compact';
+  headingLevel?: 'h2' | 'h3';
+}
+const { variant = 'band', headingLevel = 'h2' } = Astro.props;
+const version = /\$script:ToolVersion\s*=\s*'([^']+)'/.exec(ps1)?.[1] ?? '';
+const Heading = headingLevel;
+---
+{variant === 'band' ? (
+  <section class="tool-download" aria-labelledby="tool-download-title">
+    <div class="tool-download-text">
+      <p class="eyebrow">Mess-Tool für Windows</p>
+      <Heading id="tool-download-title">Messen mit einem Doppelklick</Heading>
+      <p>
+        Das Tool findet die Verbindung deines Spiels, misst Paketverlust und Jitter pro Hop und speichert eine Datei
+        für den Analyzer – ohne Kommandozeile.
+      </p>
+      <ul class="tool-download-facts">
+        <li>Keine Installation, keine Adminrechte</li>
+        <li>Erkennt die Spielverbindung und begründet den Vorschlag</li>
+        <li>Ergebnisse bleiben auf deinem PC – nichts wird verschickt</li>
+      </ul>
+    </div>
+    <div class="tool-download-action">
+      <a class="btn btn-large" href={TOOL_DOWNLOAD_URL}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+        PeerPressure.zip laden
+      </a>
+      <p class="tool-download-meta">
+        {version && <>Version {version} · </>}Windows 10/11
+      </p>
+      <p class="tool-download-meta">
+        <a href={url('messen') + '#tool'}>Anleitung</a> · <a href={`${REPO_URL}/releases`}>Prüfsummen</a> ·{' '}
+        <a href={`${REPO_URL}/tree/main/tool`}>Quelltext</a>
+      </p>
+    </div>
+  </section>
+) : (
+  <div class="tool-download-compact">
+    <p>
+      <slot><strong>Noch keine Messung?</strong> Unter Windows erledigt das unser Mess-Tool mit einem Doppelklick.</slot>
+    </p>
+    <a class="btn btn-small" href={TOOL_DOWNLOAD_URL}>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+      Mess-Tool laden{version && ` (${version})`}
+    </a>
+  </div>
+)}

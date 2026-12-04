@@ -17,6 +17,8 @@ export function url(path = ''): string {
 
 export const REPO_URL: string = project.repo;
 export const ISSUES_URL = `${project.repo}/issues/new/choose`;
+/** Immer das Paket des neuesten Releases (gebaut von .github/workflows/release.yml). */
+export const TOOL_DOWNLOAD_URL = `${project.repo}/releases/latest/download/PeerPressure.zip`;
 
 /** Direktlink auf eine Issue-Vorlage aus .github/ISSUE_TEMPLATE/ (z. B. "spiel-melden.yml"). */
 export function issueTemplateUrl(template: string): string {
