@@ -1,0 +1,68 @@
+name: Netz-Info melden
+description: Ein Netz (AS) ergänzen oder eine belegte Information zu einem Netz melden.
+title: "Netz: "
+labels: ["daten", "netz"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Wir nehmen nur Angaben mit **nachprüfbarer Quelle** auf. Aussagen über Probleme einzelner Anbieter
+        (z. B. überlastete Übergänge) brauchen eine öffentliche Quelle – etwa eine Stellungnahme des Anbieters,
+        eine Störungsmeldung oder einen Bericht der Fachpresse. Eigene Messungen allein reichen dafür nicht.
+        Regeln: [docs/daten.md](https://github.com/letsI-MA/peerpressure/blob/main/docs/daten.md)
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Art der Meldung
+      options:
+        - Netz fehlt
+        - Angabe ergänzen (AS-Nummer, Router-Domain, IP-Bereiche)
+        - Bekanntes Problem (mit Quelle)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name des Netzes
+      placeholder: z. B. NetCologne
+    validations:
+      required: true
+  - type: input
+    id: asn
+    attributes:
+      label: AS-Nummer(n)
+      placeholder: z. B. AS8422
+  - type: dropdown
+    id: type
+    attributes:
+      label: Art des Netzes
+      options:
+        - Zugangsanbieter (ISP)
+        - Carrier / Transit
+        - Cloud
+        - CDN
+        - Spiele-Netz
+        - Hoster
+        - Internet-Knoten (IXP)
+        - Sonstiges
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: z. B. Router-Domain aus Traceroutes (nur Domain, z. B. „netcologne.de“), offizielle IP-Bereiche, Beschreibung des Problems.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Quellen
+      description: Links mit Datum (PeeringDB, offizielle Listen, Stellungnahmen, Presse).
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Regeln
+      options:
+        - label: Meine Angaben sind sachlich und mit Quellen belegt.
+          required: true
+        - label: Ich habe keine eigenen Adressen oder persönlichen Daten eingefügt.
+          required: true

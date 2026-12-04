@@ -1,0 +1,63 @@
+name: Spiel/Dienst melden
+description: Ein Spiel oder einen Dienst zur Spieleliste (data/games.json) hinzufügen oder ergänzen.
+title: "Spiel: "
+labels: ["daten", "spiel"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke! Das Mess-Tool erstellt dir auf Wunsch einen fertigen Vorschlag (`spiel-vorschlag-….json` in `Dokumente\PeerPressure`).
+        **Bitte keine eigene IP-Adresse, keinen Rechnernamen und keine Kontodaten einfügen.**
+        Regeln: [docs/daten.md](https://github.com/letsI-MA/peerpressure/blob/main/docs/daten.md)
+  - type: input
+    id: name
+    attributes:
+      label: Name des Spiels/Dienstes
+      placeholder: z. B. Final Fantasy XIV
+    validations:
+      required: true
+  - type: input
+    id: process
+    attributes:
+      label: Programmname (Prozess)
+      description: Steht im Mess-Tool oder im Task-Manager unter „Details“.
+      placeholder: z. B. ffxiv_dx11.exe
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Protokoll der Spielverbindung
+      options:
+        - TCP
+        - UDP
+        - TCP und UDP
+        - weiß ich nicht
+  - type: input
+    id: ports
+    attributes:
+      label: Ports
+      placeholder: z. B. 55021-55040 oder 3074
+  - type: textarea
+    id: servers
+    attributes:
+      label: Server-Adressen / Region
+      description: Adressen von Spielservern (nicht deine eigene!) und die Region, z. B. „EU“.
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Vorschlag aus dem Mess-Tool (optional)
+      description: Inhalt der Datei spiel-vorschlag-….json
+      render: json
+  - type: textarea
+    id: sources
+    attributes:
+      label: Quellen
+      description: Links auf offizielle Angaben (Support-Seite, Patch-Notes …). Eigene Messungen bitte mit Datum angeben.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Datenschutz
+      options:
+        - label: Ich habe keine eigenen Adressen, Rechnernamen oder sonstigen persönlichen Daten eingefügt.
+          required: true

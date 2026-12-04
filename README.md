@@ -22,12 +22,15 @@ Voraussetzung: Node.js ≥ 22.18 (führt TypeScript direkt aus).
 npm install
 npm run dev       # Webseite lokal: http://localhost:4321/peerpressure/
 npm run build     # statischer Build nach site/dist
-npm test          # Parser- und Analyse-Tests
+npm test          # Parser-, Analyse- und Datentests
 npm run typecheck
+npm run validate:data   # data/*.json gegen Schemas und Regeln prüfen
 ```
 
 Analyzer-Beispiele lassen sich direkt verlinken, z. B. `/analyzer/#beispiel=peering`
 (`ok`, `ratelimit`, `peering`, `wlan`, `noicmp`, `pathping`).
+
+Daten beitragen: siehe [docs/daten.md](docs/daten.md) und [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lizenz
 

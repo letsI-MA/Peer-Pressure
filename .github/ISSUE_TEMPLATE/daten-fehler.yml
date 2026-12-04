@@ -1,0 +1,35 @@
+name: Fehler in den Daten
+description: Eine Angabe ist falsch, veraltet oder ein Link funktioniert nicht mehr.
+title: "Datenfehler: "
+labels: ["daten", "fehler"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Wo?
+      description: Netz oder Spiel (Name bzw. ID) oder Link zur Seite.
+      placeholder: z. B. networks.json → telekom
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Was ist falsch?
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: Was wäre richtig?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Quelle für die Korrektur
+      description: Link mit Datum, falls vorhanden.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Datenschutz
+      options:
+        - label: Ich habe keine eigenen Adressen oder persönlichen Daten eingefügt.
+          required: true
