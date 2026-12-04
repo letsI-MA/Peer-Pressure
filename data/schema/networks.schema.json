@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/letsI-MA/peerpressure/data/schema/networks.schema.json",
+  "title": "PeerPressure: Netze",
+  "description": "Netze (AS) mit Erkennungsmerkmalen, Hinweisen und Quellen. Siehe docs/daten.md.",
+  "type": "object",
+  "required": ["updated", "networks"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "updated": { "$ref": "#/$defs/date" },
+    "networks": { "type": "array", "items": { "$ref": "#/$defs/network" } }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "url": { "type": "string", "pattern": "^https://" },
+    "text": {
+      "description": "Text je Sprache; Deutsch ist Pflicht.",
+      "type": "object",
+      "required": ["de"],
+      "additionalProperties": false,
+      "properties": { "de": { "type": "string", "minLength": 1 } },
+      "patternProperties": { "^[a-z]{2}$": { "type": "string", "minLength": 1 } }
+    },
+    "source": {
+      "type": "object",
+      "required": ["url", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "$ref": "#/$defs/url" },
+        "title": { "type": "string", "minLength": 1 },
+        "date": { "$ref": "#/$defs/date", "description": "Datum der Quelle bzw. des Abrufs" }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "required": ["id", "summary", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "summary": { "$ref": "#/$defs/text" },
+        "with": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "since": { "$ref": "#/$defs/date" },
+        "until": { "anyOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
+      }
+    },
+    "network": {
+      "type": "object",
+      "required": ["id", "name", "type", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["isp", "carrier", "cloud", "cdn", "game", "hoster", "ixp", "other"] },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "asn": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1, "maximum": 4294967294 }
+        },
+        "asnStatus": { "enum": ["verified", "unverified"] },
+        "rdns": {
+          "description": "Domains im Reverse-DNS der Router, ohne fuehrenden Punkt.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^([a-z0-9-]+\\.)+[a-z]{2,}$" }
+        },
+        "ranges": {
+          "description": "IP-Bereiche in CIDR-Schreibweise (nur aus offiziellen Listen).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[0-9a-fA-F:.]+/\\d{1,3}$" }
+        },
+        "notes": { "$ref": "#/$defs/text" },
+        "issues": { "type": "array", "items": { "$ref": "#/$defs/issue" } },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
+      },
+      "dependentRequired": { "asn": ["asnStatus"] }
+    }
+  }
+}

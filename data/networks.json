@@ -9,8 +9,10 @@
       "country": "DE",
       "asn": [3320],
       "asnStatus": "verified",
-      "rdns": ["dtag.de", "t-ipconnect.de"],
-      "sources": [{ "url": "https://www.peeringdb.com/asn/3320", "title": "PeeringDB AS3320", "date": "2026-12-04" }]
+      "rdns": ["dtag.de","t-ipconnect.de"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/3320","title":"PeeringDB AS3320","date":"2026-12-04"}
+      ]
     },
     {
       "id": "vodafone-de",
@@ -19,7 +21,10 @@
       "country": "DE",
       "asn": [3209],
       "asnStatus": "verified",
-      "sources": [{ "url": "https://www.peeringdb.com/asn/3209", "title": "PeeringDB AS3209", "date": "2026-12-04" }]
+      "rdns": ["arcor-ip.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/3209","title":"PeeringDB AS3209","date":"2026-12-04"}
+      ]
     },
     {
       "id": "vodafone-kabel",
@@ -28,16 +33,22 @@
       "country": "DE",
       "asn": [31334],
       "asnStatus": "verified",
-      "sources": [{ "url": "https://www.peeringdb.com/asn/31334", "title": "PeeringDB AS31334", "date": "2026-12-04" }]
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/31334","title":"PeeringDB AS31334","date":"2026-12-04"}
+      ]
     },
     {
       "id": "o2-de",
       "name": "Telefónica Germany (O2)",
       "type": "isp",
       "country": "DE",
-      "asn": [6805],
+      "asn": [6805,13184],
       "asnStatus": "verified",
-      "sources": [{ "url": "https://www.peeringdb.com/asn/6805", "title": "PeeringDB AS6805", "date": "2026-12-04" }]
+      "rdns": ["telefonica.de"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/6805","title":"PeeringDB AS6805","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/13184","title":"PeeringDB AS13184","date":"2026-12-04"}
+      ]
     },
     {
       "id": "1und1-versatel",
@@ -46,7 +57,108 @@
       "country": "DE",
       "asn": [8881],
       "asnStatus": "verified",
-      "sources": [{ "url": "https://www.peeringdb.com/asn/8881", "title": "PeeringDB AS8881", "date": "2026-12-04" }]
+      "rdns": ["versatel.de"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/8881","title":"PeeringDB AS8881","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "netcologne",
+      "name": "NetCologne",
+      "type": "isp",
+      "country": "DE",
+      "asn": [8422],
+      "asnStatus": "verified",
+      "rdns": ["netcologne.de"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/8422","title":"PeeringDB AS8422","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "m-net",
+      "name": "M-net",
+      "type": "isp",
+      "country": "DE",
+      "asn": [8767],
+      "asnStatus": "verified",
+      "rdns": ["m-online.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/8767","title":"PeeringDB AS8767","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "ewe-tel",
+      "name": "EWE TEL",
+      "type": "isp",
+      "country": "DE",
+      "asn": [9145],
+      "asnStatus": "verified",
+      "rdns": ["ewe-ip-backbone.de","ewetel.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/9145","title":"PeeringDB AS9145","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "deutsche-glasfaser",
+      "name": "Deutsche Glasfaser",
+      "type": "isp",
+      "country": "DE",
+      "asn": [60294,8899],
+      "asnStatus": "verified",
+      "rdns": ["dglasfaser.de"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/60294","title":"PeeringDB AS60294","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/8899","title":"PeeringDB AS8899","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "pyur",
+      "name": "PŸUR",
+      "type": "isp",
+      "country": "DE",
+      "asn": [20880,35244,50436,16202],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/20880","title":"PeeringDB AS20880","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/35244","title":"PeeringDB AS35244","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/50436","title":"PeeringDB AS50436","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/16202","title":"PeeringDB AS16202","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "a1-at",
+      "name": "A1 Telekom Austria",
+      "type": "isp",
+      "country": "AT",
+      "asn": [8447],
+      "asnStatus": "verified",
+      "rdns": ["a1.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/8447","title":"PeeringDB AS8447","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "magenta-at",
+      "name": "Magenta Telekom (Österreich)",
+      "type": "isp",
+      "country": "AT",
+      "asn": [8412],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/8412","title":"PeeringDB AS8412","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "swisscom",
+      "name": "Swisscom",
+      "type": "isp",
+      "country": "CH",
+      "asn": [3303],
+      "asnStatus": "verified",
+      "rdns": ["ip-plus.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/3303","title":"PeeringDB AS3303","date":"2026-12-04"}
+      ]
     },
     {
       "id": "arelion",
@@ -54,8 +166,10 @@
       "type": "carrier",
       "asn": [1299],
       "asnStatus": "verified",
-      "rdns": ["twelve99.net", "telia.net"],
-      "sources": [{ "url": "https://www.peeringdb.com/asn/1299", "title": "PeeringDB AS1299", "date": "2026-12-04" }]
+      "rdns": ["twelve99.net","telia.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/1299","title":"PeeringDB AS1299","date":"2026-12-04"}
+      ]
     },
     {
       "id": "lumen",
@@ -64,7 +178,9 @@
       "asn": [3356],
       "asnStatus": "verified",
       "rdns": ["level3.net"],
-      "sources": [{ "url": "https://www.peeringdb.com/asn/3356", "title": "PeeringDB AS3356", "date": "2026-12-04" }]
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/3356","title":"PeeringDB AS3356","date":"2026-12-04"}
+      ]
     },
     {
       "id": "cogent",
@@ -73,16 +189,20 @@
       "asn": [174],
       "asnStatus": "verified",
       "rdns": ["cogentco.com"],
-      "sources": [{ "url": "https://www.peeringdb.com/asn/174", "title": "PeeringDB AS174", "date": "2026-12-04" }]
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/174","title":"PeeringDB AS174","date":"2026-12-04"}
+      ]
     },
     {
       "id": "ntt",
-      "name": "NTT",
+      "name": "NTT Global IP Network",
       "type": "carrier",
       "asn": [2914],
       "asnStatus": "verified",
       "rdns": ["ntt.net"],
-      "sources": [{ "url": "https://www.peeringdb.com/asn/2914", "title": "PeeringDB AS2914", "date": "2026-12-04" }]
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/2914","title":"PeeringDB AS2914","date":"2026-12-04"}
+      ]
     },
     {
       "id": "hurricane-electric",
@@ -91,26 +211,277 @@
       "asn": [6939],
       "asnStatus": "verified",
       "rdns": ["he.net"],
-      "sources": [{ "url": "https://www.peeringdb.com/asn/6939", "title": "PeeringDB AS6939", "date": "2026-12-04" }]
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/6939","title":"PeeringDB AS6939","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "gtt",
+      "name": "GTT",
+      "type": "carrier",
+      "asn": [3257],
+      "asnStatus": "verified",
+      "rdns": ["gtt.net","tiscali.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/3257","title":"PeeringDB AS3257","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "telxius",
+      "name": "Telxius (Telefónica)",
+      "type": "carrier",
+      "asn": [12956],
+      "asnStatus": "verified",
+      "rdns": ["telefonica-data.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/12956","title":"PeeringDB AS12956","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "orange",
+      "name": "Orange (OpenTransit)",
+      "type": "carrier",
+      "asn": [5511],
+      "asnStatus": "verified",
+      "rdns": ["opentransit.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/5511","title":"PeeringDB AS5511","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "zayo",
+      "name": "Zayo",
+      "type": "carrier",
+      "asn": [6461],
+      "asnStatus": "verified",
+      "rdns": ["above.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/6461","title":"PeeringDB AS6461","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "tata",
+      "name": "Tata Communications",
+      "type": "carrier",
+      "asn": [6453],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/6453","title":"PeeringDB AS6453","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "pccw",
+      "name": "PCCW Global",
+      "type": "carrier",
+      "asn": [3491],
+      "asnStatus": "verified",
+      "rdns": ["pccwbtn.net","as3491.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/3491","title":"PeeringDB AS3491","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "sparkle",
+      "name": "Telecom Italia Sparkle",
+      "type": "carrier",
+      "asn": [6762],
+      "asnStatus": "verified",
+      "rdns": ["seabone.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/6762","title":"PeeringDB AS6762","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "vodafone-global",
+      "name": "Vodafone Global Network",
+      "type": "carrier",
+      "asn": [1273],
+      "asnStatus": "verified",
+      "rdns": ["cw.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/1273","title":"PeeringDB AS1273","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "retn",
+      "name": "RETN",
+      "type": "carrier",
+      "asn": [9002],
+      "asnStatus": "verified",
+      "rdns": ["retn.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/9002","title":"PeeringDB AS9002","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "core-backbone",
+      "name": "Core-Backbone",
+      "type": "carrier",
+      "asn": [33891],
+      "asnStatus": "verified",
+      "rdns": ["core-backbone.com"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/33891","title":"PeeringDB AS33891","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "colt",
+      "name": "Colt",
+      "type": "carrier",
+      "asn": [8220],
+      "asnStatus": "verified",
+      "rdns": ["colt.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/8220","title":"PeeringDB AS8220","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "type": "cloud",
+      "asn": [16509,14618],
+      "asnStatus": "verified",
+      "rdns": ["amazon.com"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/16509","title":"PeeringDB AS16509","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/14618","title":"PeeringDB AS14618","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft (Azure)",
+      "type": "cloud",
+      "asn": [8075,8068],
+      "asnStatus": "verified",
+      "rdns": ["msft.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/8075","title":"PeeringDB AS8075","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/8068","title":"PeeringDB AS8068","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google (inkl. Google Cloud)",
+      "type": "cloud",
+      "asn": [15169,396982],
+      "asnStatus": "verified",
+      "rdns": ["1e100.net","google.com"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/15169","title":"PeeringDB AS15169","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/396982","title":"PeeringDB AS396982","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle Cloud",
+      "type": "cloud",
+      "asn": [31898],
+      "asnStatus": "verified",
+      "rdns": ["oracle.com"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/31898","title":"PeeringDB AS31898","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "ibm-cloud",
+      "name": "IBM Cloud",
+      "type": "cloud",
+      "asn": [36351],
+      "asnStatus": "verified",
+      "rdns": ["networklayer.com"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/36351","title":"PeeringDB AS36351","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "digitalocean",
+      "name": "DigitalOcean",
+      "type": "cloud",
+      "asn": [14061],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/14061","title":"PeeringDB AS14061","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "linode",
+      "name": "Akamai Cloud (Linode)",
+      "type": "cloud",
+      "asn": [63949],
+      "asnStatus": "verified",
+      "rdns": ["linode.com"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/63949","title":"PeeringDB AS63949","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "vultr",
+      "name": "Vultr",
+      "type": "cloud",
+      "asn": [20473],
+      "asnStatus": "verified",
+      "rdns": ["vultr.com","choopa.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/20473","title":"PeeringDB AS20473","date":"2026-12-04"}
+      ]
     },
     {
       "id": "hetzner",
-      "name": "Hetzner Online",
+      "name": "Hetzner",
       "type": "hoster",
       "country": "DE",
       "asn": [24940],
       "asnStatus": "verified",
-      "rdns": ["hetzner.com", "your-server.de"],
-      "sources": [{ "url": "https://www.peeringdb.com/asn/24940", "title": "PeeringDB AS24940", "date": "2026-12-04" }]
+      "rdns": ["hetzner.com","your-server.de"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/24940","title":"PeeringDB AS24940","date":"2026-12-04"}
+      ]
     },
     {
-      "id": "google",
-      "name": "Google",
-      "type": "cloud",
-      "asn": [15169],
+      "id": "ovh",
+      "name": "OVHcloud",
+      "type": "hoster",
+      "country": "FR",
+      "asn": [16276],
       "asnStatus": "verified",
-      "rdns": ["1e100.net"],
-      "sources": [{ "url": "https://www.peeringdb.com/asn/15169", "title": "PeeringDB AS15169", "date": "2026-12-04" }]
+      "rdns": ["ovh.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/16276","title":"PeeringDB AS16276","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "contabo",
+      "name": "Contabo",
+      "type": "hoster",
+      "country": "DE",
+      "asn": [51167],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/51167","title":"PeeringDB AS51167","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "ionos",
+      "name": "IONOS",
+      "type": "hoster",
+      "country": "DE",
+      "asn": [8560],
+      "asnStatus": "verified",
+      "rdns": ["ionos.com","oneandone.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/8560","title":"PeeringDB AS8560","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "gcore",
+      "name": "Gcore",
+      "type": "hoster",
+      "asn": [199524],
+      "asnStatus": "verified",
+      "rdns": ["gcore.lu","gcorelabs.com"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/199524","title":"PeeringDB AS199524","date":"2026-12-04"}
+      ]
     },
     {
       "id": "cloudflare",
@@ -118,10 +489,233 @@
       "type": "cdn",
       "asn": [13335],
       "asnStatus": "verified",
-      "notes": {
-        "de": "CDN- und DNS-Anbieter. Verbindungen hierhin sind meist Launcher, Updates oder Webinhalte – selten der eigentliche Spielserver."
-      },
-      "sources": [{ "url": "https://www.peeringdb.com/asn/13335", "title": "PeeringDB AS13335", "date": "2026-12-04" }]
+      "rdns": ["as13335.net"],
+      "ranges": ["173.245.48.0/20","103.21.244.0/22","103.22.200.0/22","103.31.4.0/22","141.101.64.0/18","108.162.192.0/18","190.93.240.0/20","188.114.96.0/20","197.234.240.0/22","198.41.128.0/17","162.158.0.0/15","104.16.0.0/13","104.24.0.0/14","172.64.0.0/13","131.0.72.0/22","2400:cb00::/32","2606:4700::/32","2803:f800::/32","2405:b500::/32","2405:8100::/32","2a06:98c0::/29","2c0f:f248::/32"],
+      "notes": {"de":"CDN- und DNS-Anbieter (u. a. 1.1.1.1). Verbindungen hierhin sind meist Launcher, Updates oder Webinhalte – selten der eigentliche Spielserver."},
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/13335","title":"PeeringDB AS13335","date":"2026-12-04"},
+        {"url":"https://www.cloudflare.com/ips-v4","title":"Cloudflare IP-Bereiche (IPv4)","date":"2026-12-04"},
+        {"url":"https://www.cloudflare.com/ips-v6","title":"Cloudflare IP-Bereiche (IPv6)","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "akamai",
+      "name": "Akamai",
+      "type": "cdn",
+      "asn": [20940],
+      "asnStatus": "verified",
+      "notes": {"de":"Verbindungen hierhin sind meist Launcher, Updates oder Webinhalte – selten der eigentliche Spielserver."},
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/20940","title":"PeeringDB AS20940","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "fastly",
+      "name": "Fastly",
+      "type": "cdn",
+      "asn": [54113],
+      "asnStatus": "verified",
+      "ranges": ["23.235.32.0/20","43.249.72.0/22","90.98.0.0/17","90.98.128.0/18","103.244.50.0/24","103.245.222.0/23","103.245.224.0/24","104.156.80.0/20","140.248.64.0/18","140.248.128.0/17","146.75.0.0/17","151.101.0.0/16","157.52.64.0/18","167.82.0.0/17","167.82.128.0/20","167.82.160.0/20","167.82.224.0/20","172.111.64.0/18","185.31.16.0/22","199.27.72.0/21","199.232.0.0/16","2a04:4e40::/32","2a04:4e42::/31","2a04:4e44::/32"],
+      "notes": {"de":"Verbindungen hierhin sind meist Launcher, Updates oder Webinhalte – selten der eigentliche Spielserver."},
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/54113","title":"PeeringDB AS54113","date":"2026-12-04"},
+        {"url":"https://api.fastly.com/public-ip-list","title":"Fastly Public IP List","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "edgecast",
+      "name": "Edgecast",
+      "type": "cdn",
+      "asn": [15133],
+      "asnStatus": "verified",
+      "notes": {"de":"Verbindungen hierhin sind meist Launcher, Updates oder Webinhalte – selten der eigentliche Spielserver."},
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/15133","title":"PeeringDB AS15133","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "valve",
+      "name": "Valve (Steam)",
+      "type": "game",
+      "asn": [32590],
+      "asnStatus": "verified",
+      "rdns": ["valve.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/32590","title":"PeeringDB AS32590","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "riot",
+      "name": "Riot Games",
+      "type": "game",
+      "asn": [6507],
+      "asnStatus": "verified",
+      "rdns": ["riotdirect.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/6507","title":"PeeringDB AS6507","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "blizzard",
+      "name": "Blizzard Entertainment",
+      "type": "game",
+      "asn": [57976],
+      "asnStatus": "verified",
+      "rdns": ["blizzardonline.net"],
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/57976","title":"PeeringDB AS57976","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "ubisoft",
+      "name": "Ubisoft",
+      "type": "game",
+      "asn": [22634,8361],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/22634","title":"PeeringDB AS22634","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/8361","title":"PeeringDB AS8361","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "i3d",
+      "name": "i3D.net",
+      "type": "game",
+      "country": "NL",
+      "asn": [49544],
+      "asnStatus": "verified",
+      "rdns": ["i3d.net"],
+      "notes": {"de":"Hoster für Spieleserver; laut PeeringDB Teil von Ubisoft."},
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/49544","title":"PeeringDB AS49544","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "epic",
+      "name": "Epic Games",
+      "type": "game",
+      "asn": [4356],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/4356","title":"PeeringDB AS4356","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "ea",
+      "name": "Electronic Arts",
+      "type": "game",
+      "asn": [14891],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/14891","title":"PeeringDB AS14891","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "square-enix",
+      "name": "Square Enix",
+      "type": "game",
+      "asn": [17685,41415],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/17685","title":"PeeringDB AS17685","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/asn/41415","title":"PeeringDB AS41415","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "sony-interactive",
+      "name": "Sony Interactive Entertainment (PlayStation)",
+      "type": "game",
+      "asn": [33353],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/33353","title":"PeeringDB AS33353","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "nintendo-eu",
+      "name": "Nintendo of Europe",
+      "type": "game",
+      "country": "DE",
+      "asn": [202157],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/202157","title":"PeeringDB AS202157","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "jagex",
+      "name": "Jagex",
+      "type": "game",
+      "country": "GB",
+      "asn": [44521],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/44521","title":"PeeringDB AS44521","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "bungie",
+      "name": "Bungie",
+      "type": "game",
+      "asn": [394073],
+      "asnStatus": "verified",
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/394073","title":"PeeringDB AS394073","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "multiplay",
+      "name": "Multiplay (Unity)",
+      "type": "game",
+      "country": "GB",
+      "asn": [35028],
+      "asnStatus": "verified",
+      "notes": {"de":"Hoster für Spieleserver."},
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/35028","title":"PeeringDB AS35028","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "de-cix-fra",
+      "name": "DE-CIX Frankfurt",
+      "type": "ixp",
+      "country": "DE",
+      "asn": [6695],
+      "asnStatus": "verified",
+      "ranges": ["80.81.192.0/21","2001:7f8::/64"],
+      "notes": {"de":"Internet-Knoten: Ein Hop mit einer Adresse aus diesem Bereich ist der Übergang zwischen zwei Netzen (Peering)."},
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/6695","title":"PeeringDB AS6695","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/ix/31","title":"PeeringDB DE-CIX Frankfurt","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "ams-ix",
+      "name": "AMS-IX",
+      "type": "ixp",
+      "country": "NL",
+      "asn": [6777],
+      "asnStatus": "verified",
+      "ranges": ["80.249.208.0/21","2001:7f8:1::/64"],
+      "notes": {"de":"Internet-Knoten: Ein Hop mit einer Adresse aus diesem Bereich ist der Übergang zwischen zwei Netzen (Peering)."},
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/6777","title":"PeeringDB AS6777","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/ix/26","title":"PeeringDB AMS-IX","date":"2026-12-04"}
+      ]
+    },
+    {
+      "id": "linx",
+      "name": "LINX LON1",
+      "type": "ixp",
+      "country": "GB",
+      "asn": [8714],
+      "asnStatus": "verified",
+      "ranges": ["195.66.224.0/21","2001:7f8:4::/64"],
+      "notes": {"de":"Internet-Knoten: Ein Hop mit einer Adresse aus diesem Bereich ist der Übergang zwischen zwei Netzen (Peering)."},
+      "sources": [
+        {"url":"https://www.peeringdb.com/asn/8714","title":"PeeringDB AS8714","date":"2026-12-04"},
+        {"url":"https://www.peeringdb.com/ix/18","title":"PeeringDB LINX LON1","date":"2026-12-04"}
+      ]
     }
   ]
 }

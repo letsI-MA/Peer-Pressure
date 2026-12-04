@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/letsI-MA/peerpressure/data/schema/games.schema.json",
+  "title": "PeerPressure: Spiele & Dienste",
+  "description": "Zusatzinfos zu Spielen (Programmnamen, Ports, Server, Netze). Siehe docs/daten.md.",
+  "type": "object",
+  "required": ["updated", "games"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "updated": { "$ref": "networks.schema.json#/$defs/date" },
+    "games": { "type": "array", "items": { "$ref": "#/$defs/game" } }
+  },
+  "$defs": {
+    "status": {
+      "description": "verified = mit Quelle belegt, observed = eigene Messung (mit Datum), unverified = zu verifizieren",
+      "enum": ["verified", "observed", "unverified"]
+    },
+    "connection": {
+      "type": "object",
+      "required": ["protocol", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "protocol": { "enum": ["TCP", "UDP", "TCP/UDP"] },
+        "ports": {
+          "description": "z. B. \"3074\", \"27015-27030\", \"55000+\"; mehrere durch Komma getrennt",
+          "type": "string",
+          "pattern": "^(ca\\. )?\\d{1,5}(\\+|-\\d{1,5})?(, ?(ca\\. )?\\d{1,5}(\\+|-\\d{1,5})?)*$"
+        },
+        "purpose": { "type": "string" },
+        "status": { "$ref": "#/$defs/status" }
+      }
+    },
+    "server": {
+      "type": "object",
+      "required": ["region"],
+      "additionalProperties": false,
+      "properties": {
+        "region": { "type": "string", "minLength": 1 },
+        "ips": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[0-9a-fA-F:.]+$" } },
+        "ranges": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[0-9a-fA-F:.]+/\\d{1,3}$" } },
+        "note": { "$ref": "networks.schema.json#/$defs/text" }
+      }
+    },
+    "observation": {
+      "description": "Eigene, datierte Beobachtung (z. B. Traceroute). Keine Bewertung, nur was gemessen wurde.",
+      "type": "object",
+      "required": ["date", "method", "summary"],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "$ref": "networks.schema.json#/$defs/date" },
+        "method": { "enum": ["traceroute", "mtr", "capture", "other"] },
+        "summary": { "$ref": "networks.schema.json#/$defs/text" }
+      }
+    },
+    "game": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "networks.schema.json#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "processes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[^\\\\/:*?\"<>|]+\\.exe$" }
+        },
+        "connections": { "type": "array", "items": { "$ref": "#/$defs/connection" } },
+        "servers": { "type": "array", "items": { "$ref": "#/$defs/server" } },
+        "networks": {
+          "description": "IDs aus networks.json",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "networks.schema.json#/$defs/id" }
+        },
+        "observations": { "type": "array", "items": { "$ref": "#/$defs/observation" } },
+        "todo": { "type": "array", "items": { "type": "string" } },
+        "sources": { "type": "array", "items": { "$ref": "networks.schema.json#/$defs/source" } }
+      }
+    }
+  }
+}

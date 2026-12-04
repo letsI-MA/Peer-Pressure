@@ -14,11 +14,13 @@
     "dev": "npm run dev -w site",
     "build": "npm run build -w site",
     "preview": "npm run preview -w site",
-    "test": "node --test \"site/tests/**/*.test.ts\"",
-    "typecheck": "tsc -p site/tsconfig.analyzer.json"
+    "test": "node --test \"site/tests/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+    "typecheck": "tsc -p site/tsconfig.analyzer.json && tsc -p scripts/tsconfig.json",
+    "validate:data": "node scripts/validate-data.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
+    "ajv": "^8.20.0",
     "typescript": "^5.9.3"
   }
 }

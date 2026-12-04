@@ -7,22 +7,42 @@
       "name": "Final Fantasy XIV",
       "processes": ["ffxiv_dx11.exe"],
       "connections": [
-        { "protocol": "TCP", "ports": "ca. 55000+", "purpose": "Spielverbindung", "status": "unverified" }
+        {
+          "protocol": "TCP",
+          "ports": "54992-54994, 55006-55007, 55021-55040",
+          "purpose": "Spielverbindung (PC)",
+          "status": "verified"
+        }
       ],
       "servers": [
         {
           "region": "EU",
           "ips": ["80.239.145.96"],
           "ranges": [],
-          "note": { "de": "Beispiel-IP aus einer eigenen Messung des Projekts." }
+          "note": { "de": "Adresse aus einer Messung des Projekts (04.12.2026), keine vollständige Liste." }
         }
       ],
-      "networks": [],
-      "todo": [
-        "Netz/AS der EU-Server verifizieren",
-        "Port-Bereich mit offizieller Quelle belegen"
+      "networks": ["arelion"],
+      "observations": [
+        {
+          "date": "2026-12-04",
+          "method": "traceroute",
+          "summary": {
+            "de": "Route von einem Telekom-Anschluss zum EU-Server 80.239.145.96: Telekom (AS3320) → Arelion (AS1299) → Router „squareenix-ic-….ip.twelve99-cust.net“ → Server. Die Server-Adresse gehörte laut Team-Cymru-Abfrage zu AS1299 (Arelion)."
+          }
+        }
       ],
-      "sources": []
+      "todo": [
+        "Server weiterer Regionen (NA, JP, OCE) ergänzen",
+        "Offizielle Angaben zu Server-Adressbereichen suchen"
+      ],
+      "sources": [
+        {
+          "url": "https://help.steampowered.com/en/wizard/HelpWithGameTechnicalIssue?appid=39210",
+          "title": "Steam-Support: FINAL FANTASY XIV Online – benötigte Ports",
+          "date": "2026-12-04"
+        }
+      ]
     }
   ]
 }
