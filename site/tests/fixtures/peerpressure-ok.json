@@ -1,0 +1,27 @@
+{
+  "format": "peerpressure-trace",
+  "version": 1,
+  "tool": { "name": "PeerPressure", "version": "0.1.0" },
+  "startedAt": "2026-11-28T20:15:03+01:00",
+  "durationSec": 300,
+  "intervalMs": 1000,
+  "anonymized": false,
+  "target": {
+    "ip": "80.239.145.96",
+    "host": null,
+    "port": 55021,
+    "protocol": "TCP",
+    "gameId": "ffxiv",
+    "process": "ffxiv_dx11.exe"
+  },
+  "asLookup": true,
+  "hops": [
+    { "hop": 1, "ip": "192.168.178.1", "host": "fritz.box", "asn": null, "sent": 300, "recv": 300, "lossPct": 0, "last": 1, "best": 0, "avg": 1, "worst": 4, "stdev": 0.5 },
+    { "hop": 2, "ip": "62.155.243.55", "host": "p3e9bf337.dip0.t-ipconnect.de", "asn": 3320, "sent": 300, "recv": 300, "lossPct": 0, "last": 9, "best": 7, "avg": 9, "worst": 19, "stdev": 1.1 },
+    { "hop": 3, "ip": "217.5.95.2", "host": "f-ed12-i.F.DE.NET.DTAG.DE", "asn": 3320, "sent": 300, "recv": 297, "lossPct": 1, "last": 10, "best": 9, "avg": 10, "worst": 24, "stdev": 1.6 },
+    { "hop": 4, "ip": "62.115.114.88", "host": "ffm-bb2-link.ip.twelve99.net", "asn": 1299, "sent": 300, "recv": 300, "lossPct": 0, "last": 12, "best": 10, "avg": 12, "worst": 26, "stdev": 1.8 },
+    { "hop": 5, "ip": null, "host": null, "asn": null, "sent": 300, "recv": 0, "lossPct": 100, "last": null, "best": null, "avg": null, "worst": null, "stdev": null },
+    { "hop": 6, "ip": "80.239.145.96", "host": null, "asn": null, "sent": 300, "recv": 300, "lossPct": 0, "last": 18, "best": 17, "avg": 18, "worst": 33, "stdev": 1.9 }
+  ],
+  "tcp": { "port": 55021, "sent": 60, "ok": 60, "lossPct": 0, "best": 17, "avg": 18.4, "worst": 31, "stdev": 2.1 }
+}

@@ -1,0 +1,32 @@
+
+Routenverfolgung zu static.88-198-10-20.clients.your-server.de [88.198.10.20]
+über maximal 30 Abschnitte:
+  0  DESKTOP-4K2L9QF.fritz.box [192.168.178.27]
+  1  fritz.box [192.168.178.1]
+  2  p3e9bf337.dip0.t-ipconnect.de [62.155.243.55]
+  3  f-ed12-i.F.DE.NET.DTAG.DE [217.5.95.2]
+  4  ffm-b11-link.ip.twelve99.net [62.115.47.160]
+  5  ffm-bb2-link.ip.twelve99.net [62.115.114.88]
+  6  core22.fsn1.hetzner.com [213.239.229.21]
+  7  static.88-198-10-20.clients.your-server.de [88.198.10.20]
+
+Berechnung der Statistiken dauert ca. 175 Sekunden...
+            Quelle zum Abs.   Knoten/Verbindung
+Abs.  Zeit   Verlor./Gesendet = Pct  Verlor./Gesendet = Pct  Adresse
+  0                                           DESKTOP-4K2L9QF.fritz.box [192.168.178.27]
+                                0/ 100 =  0%   |
+  1    1ms     0/ 100 =  0%     0/ 100 =  0%  fritz.box [192.168.178.1]
+                                0/ 100 =  0%   |
+  2    9ms     0/ 100 =  0%     0/ 100 =  0%  p3e9bf337.dip0.t-ipconnect.de [62.155.243.55]
+                                0/ 100 =  0%   |
+  3   10ms     0/ 100 =  0%     0/ 100 =  0%  f-ed12-i.F.DE.NET.DTAG.DE [217.5.95.2]
+                                8/ 100 =  8%   |
+  4   12ms     8/ 100 =  8%     0/ 100 =  0%  ffm-b11-link.ip.twelve99.net [62.115.47.160]
+                                0/ 100 =  0%   |
+  5   13ms     9/ 100 =  9%     1/ 100 =  1%  ffm-bb2-link.ip.twelve99.net [62.115.114.88]
+                                0/ 100 =  0%   |
+  6   21ms     8/ 100 =  8%     0/ 100 =  0%  core22.fsn1.hetzner.com [213.239.229.21]
+                                0/ 100 =  0%   |
+  7   22ms     8/ 100 =  8%     0/ 100 =  0%  static.88-198-10-20.clients.your-server.de [88.198.10.20]
+
+Ablaufverfolgung beendet.

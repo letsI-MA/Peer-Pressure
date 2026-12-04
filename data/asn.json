@@ -1,0 +1,103 @@
+{
+  "$schema": "./schema/asn.schema.json",
+  "updated": "2026-12-04",
+  "networks": [
+    {
+      "asn": 3320,
+      "name": "Deutsche Telekom",
+      "type": "isp",
+      "country": "DE",
+      "rdns": ["dtag.de", "t-ipconnect.de"],
+      "source": "https://www.peeringdb.com/asn/3320"
+    },
+    {
+      "asn": 3209,
+      "name": "Vodafone Deutschland",
+      "type": "isp",
+      "country": "DE",
+      "rdns": [],
+      "source": "https://www.peeringdb.com/asn/3209"
+    },
+    {
+      "asn": 31334,
+      "name": "Vodafone Kabel Deutschland",
+      "type": "isp",
+      "country": "DE",
+      "rdns": [],
+      "source": "https://www.peeringdb.com/asn/31334"
+    },
+    {
+      "asn": 6805,
+      "name": "Telefónica Germany (O2)",
+      "type": "isp",
+      "country": "DE",
+      "rdns": [],
+      "source": "https://www.peeringdb.com/asn/6805"
+    },
+    {
+      "asn": 8881,
+      "name": "1&1 Versatel",
+      "type": "isp",
+      "country": "DE",
+      "rdns": [],
+      "source": "https://www.peeringdb.com/asn/8881"
+    },
+    {
+      "asn": 1299,
+      "name": "Arelion (ehem. Telia Carrier)",
+      "type": "carrier",
+      "rdns": ["twelve99.net", "telia.net"],
+      "source": "https://www.peeringdb.com/asn/1299"
+    },
+    {
+      "asn": 3356,
+      "name": "Lumen (ehem. Level 3)",
+      "type": "carrier",
+      "rdns": ["level3.net"],
+      "source": "https://www.peeringdb.com/asn/3356"
+    },
+    {
+      "asn": 174,
+      "name": "Cogent",
+      "type": "carrier",
+      "rdns": ["cogentco.com"],
+      "source": "https://www.peeringdb.com/asn/174"
+    },
+    {
+      "asn": 2914,
+      "name": "NTT",
+      "type": "carrier",
+      "rdns": ["ntt.net"],
+      "source": "https://www.peeringdb.com/asn/2914"
+    },
+    {
+      "asn": 6939,
+      "name": "Hurricane Electric",
+      "type": "carrier",
+      "rdns": ["he.net"],
+      "source": "https://www.peeringdb.com/asn/6939"
+    },
+    {
+      "asn": 24940,
+      "name": "Hetzner Online",
+      "type": "hoster",
+      "country": "DE",
+      "rdns": ["hetzner.com", "your-server.de"],
+      "source": "https://www.peeringdb.com/asn/24940"
+    },
+    {
+      "asn": 15169,
+      "name": "Google",
+      "type": "cdn",
+      "rdns": ["1e100.net"],
+      "source": "https://www.peeringdb.com/asn/15169"
+    },
+    {
+      "asn": 13335,
+      "name": "Cloudflare",
+      "type": "cdn",
+      "rdns": [],
+      "source": "https://www.peeringdb.com/asn/13335"
+    }
+  ]
+}
