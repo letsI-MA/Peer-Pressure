@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import CopyBlock from '../components/CopyBlock.astro';
+import { url } from '../config.ts';
+
+const template = `Betreff: Paketverlust auf der Route zu [Spiel/Dienst] – Störung ab [Netz/Hop]
+
+Guten Tag,
+
+seit [Datum, ca. Uhrzeit] habe ich beim Spielen von [Spiel/Dienst] regelmäßig
+Verbindungsprobleme (Lags, Verbindungsabbrüche), vor allem [Tageszeit, z. B. abends
+zwischen 19 und 23 Uhr].
+
+Meine eigene Hardware habe ich als Ursache weitgehend ausgeschlossen:
+- Messung per LAN-Kabel direkt am Router
+- Router neu gestartet, keine anderen Geräte mit hoher Last
+- Gegenprobe über [Mobilfunk-Hotspot / VPN]: Problem tritt dort nicht auf
+
+Meine Messung (MTR, [Dauer] Minuten, [Anzahl] Pakete pro Hop) zeigt anhaltenden
+Paketverlust von ca. [X] % ab Hop [N] ([Name/IP des Hops]) bis zum Ziel
+[Ziel-IP]. Die Hops davor sind unauffällig. Der Verlust beginnt an der Übergabe
+von Ihrem Netz in das Netz [Netzname/AS, falls bekannt].
+
+Die vollständige Messung hänge ich an bzw. füge ich unten ein.
+
+Bitte prüfen Sie die Auslastung dieses Übergabepunkts bzw. die Route zu
+[Ziel-IP] und teilen Sie mir das Ergebnis mit.
+
+Kundennummer: [...]
+Anschluss/Rufnummer: [...]
+
+Mit freundlichen Grüßen
+[Name]`;
+---
+<Base
+  title="Was kannst du tun?"
+  nav="fix"
+  description="Heimnetz prüfen, Hotspot-Gegenprobe, Gaming-VPN oder eigener WireGuard-Tunnel – und eine Störungsmeldung an den Provider mit Textvorlage."
+>
+  <article class="wrap page">
+    <div class="prose">
+      <p class="eyebrow">Lösungen</p>
+      <h1>Was kannst du tun?</h1>
+      <p class="lead">
+        Je nachdem, wo das Problem beginnt, sind die Möglichkeiten unterschiedlich. Arbeite die Schritte von oben nach
+        unten ab – die ersten kosten nichts und schließen die häufigsten Ursachen aus.
+      </p>
+
+      <nav class="toc" aria-label="Inhalt dieser Seite">
+        <strong>Auf dieser Seite</strong>
+        <ul>
+          <li><a href="#heimnetz">1. Heimnetz prüfen</a></li>
+          <li><a href="#gegenprobe">2. Gegenprobe über einen anderen Weg</a></li>
+          <li><a href="#vpn">3. Gaming-VPN</a></li>
+          <li><a href="#wireguard">4. Eigener WireGuard-Tunnel (Split-Tunnel)</a></li>
+          <li><a href="#meldung">5. Störungsmeldung beim Provider</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="heimnetz">1. Heimnetz prüfen</h2>
+      <p>Wenn der Verlust schon bei Hop 1 beginnt, liegt die Ursache fast immer bei dir zu Hause:</p>
+      <ul>
+        <li><strong>LAN statt WLAN:</strong> Ein Kabel ist die beste Einzelmaßnahme. Repeater, Mesh und Powerline („dLAN“) erhöhen Verlust und Jitter oft deutlich.</li>
+        <li><strong>WLAN, falls nötig:</strong> 5-GHz- oder 6-GHz-Band nutzen, Router frei und erhöht aufstellen, einen weniger belegten Kanal wählen.</li>
+        <li><strong>Router:</strong> neu starten, Firmware aktualisieren. Bei DSL/Kabel lohnt ein Blick in die Leitungsinfos des Routers (Fehlerzähler, Resyncs).</li>
+        <li><strong>Auslastung:</strong> Laufen parallel große Downloads, Cloud-Backups oder Streams? Ein voll ausgelasteter Upload treibt die Latenz stark nach oben („Bufferbloat“). Abhilfe schafft eine Priorisierung im Router.</li>
+        <li><strong>Kabel und Hardware:</strong> anderes LAN-Kabel, anderer Port, bei Kabelinternet die Anschlussdose prüfen lassen.</li>
+      </ul>
+
+      <h2 id="gegenprobe">2. Gegenprobe über einen anderen Weg</h2>
+      <p>
+        Verbinde den PC testweise über den <strong>Handy-Hotspot</strong> (Mobilfunk) und spiele bzw. miss erneut. Dabei
+        nimmt dein Verkehr eine völlig andere Route. Läuft es dann deutlich besser, obwohl Mobilfunk normalerweise
+        eine höhere Latenz hat, ist das ein starkes Indiz für ein Routing- oder Peering-Problem deines Festnetz-Providers.
+        Achte auf dein Datenvolumen.
+      </p>
+
+      <h2 id="vpn">3. Gaming-VPN</h2>
+      <p>
+        Gaming-VPN-Dienste schicken deinen Spielverkehr zuerst zu einem eigenen Server und von dort über deren Netz
+        zum Spiel. Damit umgehst du einen überlasteten Übergabepunkt deines Providers.
+      </p>
+      <ul>
+        <li><strong>Vorteile:</strong> schnell ausprobiert, oft mit kostenloser Testphase.</li>
+        <li><strong>Nachteile:</strong> laufende Kosten, etwas mehr Latenz durch den Umweg, ein weiterer Anbieter sieht deinen Spielverkehr. Manche Spiele reagieren empfindlich auf VPN-Adressen – prüfe die Regeln des Spiels.</li>
+      </ul>
+      <p>Wir empfehlen keinen bestimmten Anbieter. Teste, ob es mit VPN wirklich besser wird – miss dazu wieder mit MTR.</p>
+
+      <h2 id="wireguard">4. Eigener WireGuard-Tunnel (Split-Tunnel)</h2>
+      <p>
+        Für Fortgeschrittene: Ein kleiner gemieteter Server (VPS) bei einem Hoster mit guter Anbindung dient als
+        eigener „Umweg“. Mit <strong>WireGuard</strong> baust du einen Tunnel dorthin auf und leitest <em>nur</em> den
+        Verkehr zum Spielserver hindurch (Split-Tunnel). Alles andere läuft weiter direkt.
+      </p>
+      <ol>
+        <li>Vor dem Mieten prüfen: Miss vom Server aus (falls der Hoster einen Testserver/Looking Glass anbietet) und von zu Hause zum Hoster. Beide Strecken müssen sauber sein.</li>
+        <li>WireGuard auf dem VPS einrichten, IP-Weiterleitung und NAT aktivieren.</li>
+        <li>Im WireGuard-Client unter <code>AllowedIPs</code> nur die IP-Bereiche des Spielservers eintragen – nicht <code>0.0.0.0/0</code>.</li>
+      </ol>
+      <pre><code>[Interface]
+PrivateKey = &lt;dein privater Schlüssel&gt;
+Address = 10.66.0.2/32
+
+[Peer]
+PublicKey = &lt;Schlüssel des Servers&gt;
+Endpoint = &lt;VPS-Adresse&gt;:51820
+# Nur der Spielserver läuft durch den Tunnel:
+AllowedIPs = 80.239.145.96/32
+PersistentKeepalive = 25</code></pre>
+      <p>
+        Die IP-Bereiche bekannter Spiele findest du – soweit bekannt – unter <a href={url('netze-spiele')}>Netze &amp; Spiele</a>.
+        Beachte die Nutzungsbedingungen des Spiels.
+      </p>
+
+      <h2 id="meldung">5. Störungsmeldung beim Provider</h2>
+      <p>
+        Liegt das Problem beim Provider oder an einer Übergabe, kann nur der Provider es beheben – oft aber nur, wenn
+        genügend Kunden es sauber belegt melden. So erhöhst du die Chance, dass deine Meldung beim richtigen Team landet:
+      </p>
+      <ul>
+        <li>Messung zur Problemzeit, mindestens 5 Minuten, per LAN.</li>
+        <li>Den <a href={url('analyzer')}>anonymisierten Export</a> anhängen – mit Ziel-IP und dem Hop, ab dem Verlust auftritt.</li>
+        <li>Sachlich bleiben, Gegenproben nennen, nach einer Ticketnummer fragen.</li>
+        <li>Bei der Hotline nach einer Weiterleitung an die technische Netz-Abteilung fragen, wenn die erste Ebene nur „Router neu starten“ empfiehlt.</li>
+      </ul>
+      <h3>Textvorlage</h3>
+      <p>Ersetze die Angaben in eckigen Klammern:</p>
+    </div>
+    <div class="prose">
+      <CopyBlock text={template} label="Textvorlage für die Störungsmeldung" />
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,72 @@
+---
+/** Weg eines Pakets vom Heimnetz zum Spielserver, mit Engpass an der Übergabe zwischen zwei Netzen. */
+---
+<figure class="diagram">
+  <svg viewBox="0 0 720 260" role="img" aria-labelledby="peer-title peer-desc">
+    <title id="peer-title">Der Weg zum Spielserver führt durch mehrere Netze</title>
+    <desc id="peer-desc">
+      Von deinem PC über den Router ins Netz deines Providers, dann über einen Übergabepunkt in ein anderes Netz
+      und schließlich zum Spielserver. Der Übergabepunkt ist als Engpass rot markiert. Eine gestrichelte
+      Alternativroute umgeht den Engpass.
+    </desc>
+
+    <!-- Zonen -->
+    <rect x="8" y="40" width="150" height="130" rx="12" class="svg-zone" />
+    <rect x="178" y="40" width="190" height="130" rx="12" class="svg-zone" />
+    <rect x="470" y="40" width="242" height="130" rx="12" class="svg-zone" />
+    <text x="83" y="30" text-anchor="middle" class="svg-muted" font-size="13">Dein Zuhause</text>
+    <text x="273" y="30" text-anchor="middle" class="svg-muted" font-size="13">Netz deines Providers</text>
+    <text x="591" y="30" text-anchor="middle" class="svg-muted" font-size="13">anderes Netz / Spielserver</text>
+
+    <!-- Verbindungen -->
+    <line x1="58" y1="105" x2="112" y2="105" class="svg-line" stroke-width="3" />
+    <line x1="140" y1="105" x2="218" y2="105" class="svg-line" stroke-width="3" />
+    <line x1="246" y1="105" x2="318" y2="105" class="svg-line" stroke-width="3" />
+    <line x1="530" y1="105" x2="600" y2="105" class="svg-line" stroke-width="3" />
+    <line x1="628" y1="105" x2="664" y2="105" class="svg-line" stroke-width="3" />
+
+    <!-- Engpass -->
+    <path d="M346 92 L382 100 L408 100 L444 92 L444 118 L408 110 L382 110 L346 118 Z" class="svg-zone-bad" />
+    <path d="M346 92 L382 100 L408 100 L444 92 M346 118 L382 110 L408 110 L444 118" class="svg-bad-stroke" stroke-width="2.5" />
+    <line x1="318" y1="105" x2="502" y2="105" class="svg-bad-stroke" stroke-width="3" stroke-dasharray="6 5" />
+    <text x="395" y="78" text-anchor="middle" class="svg-bad" font-size="13" font-weight="700">Übergabepunkt</text>
+    <text x="395" y="142" text-anchor="middle" class="svg-muted" font-size="12">Peering / Transit –</text>
+    <text x="395" y="157" text-anchor="middle" class="svg-muted" font-size="12">abends oft voll</text>
+
+    <!-- Knoten -->
+    <g>
+      <rect x="26" y="88" width="34" height="26" rx="4" class="svg-node" stroke-width="2" />
+      <text x="43" y="135" text-anchor="middle" class="svg-text" font-size="12">PC</text>
+    </g>
+    <g>
+      <circle cx="126" cy="105" r="14" class="svg-node" stroke-width="2" />
+      <text x="126" y="135" text-anchor="middle" class="svg-text" font-size="12">Router</text>
+    </g>
+    <g>
+      <circle cx="232" cy="105" r="14" class="svg-node" stroke-width="2" />
+      <circle cx="332" cy="105" r="14" class="svg-node" stroke-width="2" />
+      <text x="282" y="135" text-anchor="middle" class="svg-text" font-size="12">Provider-Router</text>
+    </g>
+    <g>
+      <circle cx="516" cy="105" r="14" class="svg-node" stroke-width="2" />
+      <circle cx="614" cy="105" r="14" class="svg-node" stroke-width="2" />
+      <text x="565" y="135" text-anchor="middle" class="svg-text" font-size="12">Carrier / Hoster</text>
+    </g>
+    <g>
+      <rect x="664" y="86" width="36" height="38" rx="4" class="svg-node" stroke-width="2" />
+      <line x1="671" y1="97" x2="693" y2="97" class="svg-line" stroke-width="2" />
+      <line x1="671" y1="105" x2="693" y2="105" class="svg-line" stroke-width="2" />
+      <line x1="671" y1="113" x2="693" y2="113" class="svg-line" stroke-width="2" />
+      <text x="682" y="145" text-anchor="middle" class="svg-text" font-size="12">Server</text>
+    </g>
+
+    <!-- Alternativroute -->
+    <path d="M332 119 C 360 225, 480 225, 516 119" class="svg-accent-stroke" stroke-width="2.5" stroke-dasharray="7 6" />
+    <text x="424" y="236" text-anchor="middle" class="svg-accent" font-size="12" font-weight="600">andere Route (z. B. anderer Übergabepunkt oder VPN)</text>
+  </svg>
+  <figcaption>
+    Dein Provider entscheidet, über welche Übergabepunkte (Peering oder eingekaufter Transit) der Verkehr in andere
+    Netze fließt. Ist ein solcher Punkt überlastet, verlierst du dort Pakete – obwohl dein Anschluss und der
+    Spielserver einwandfrei sind.
+  </figcaption>
+</figure>

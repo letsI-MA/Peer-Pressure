@@ -1,0 +1,42 @@
+---
+/** Vorformatierter Text mit "Kopieren"-Knopf (funktioniert ohne JS als normaler Textblock). */
+interface Props {
+  text: string;
+  label?: string;
+}
+const { text, label = 'Text' } = Astro.props;
+---
+<div class="copy-block">
+  <pre aria-label={label}><code>{text}</code></pre>
+  <button type="button" class="btn btn-secondary btn-small" data-copy hidden>Kopieren</button>
+</div>
+
+<style>
+  .copy-block {
+    position: relative;
+  }
+  .copy-block pre {
+    white-space: pre-wrap;
+    padding-right: 6.5rem;
+  }
+  .copy-block button {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+</style>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.copy-block [data-copy]')) {
+    if (!navigator.clipboard) continue;
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      const code = btn.parentElement?.querySelector('code');
+      if (!code) return;
+      await navigator.clipboard.writeText(code.textContent ?? '');
+      const old = btn.textContent;
+      btn.textContent = 'Kopiert!';
+      setTimeout(() => (btn.textContent = old), 1800);
+    });
+  }
+</script>

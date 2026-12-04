@@ -1,0 +1,28 @@
+{
+  "$schema": "./schema/games.schema.json",
+  "updated": "2026-12-04",
+  "games": [
+    {
+      "id": "ffxiv",
+      "name": "Final Fantasy XIV",
+      "processes": ["ffxiv_dx11.exe"],
+      "connections": [
+        { "protocol": "TCP", "ports": "ca. 55000+", "purpose": "Spielverbindung", "status": "unverified" }
+      ],
+      "servers": [
+        {
+          "region": "EU",
+          "ips": ["80.239.145.96"],
+          "ranges": [],
+          "note": { "de": "Beispiel-IP aus einer eigenen Messung des Projekts." }
+        }
+      ],
+      "networks": [],
+      "todo": [
+        "Netz/AS der EU-Server verifizieren",
+        "Port-Bereich mit offizieller Quelle belegen"
+      ],
+      "sources": []
+    }
+  ]
+}

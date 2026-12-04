@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../config.ts';
+---
+<Base title="Seite nicht gefunden" description="Diese Seite gibt es nicht." noindex>
+  <article class="wrap page">
+    <div class="prose">
+      <p class="eyebrow">Fehler 404</p>
+      <h1>100 % Paketverlust</h1>
+      <p class="lead">Diese Seite ist unterwegs verloren gegangen – diesmal ausnahmsweise nicht am Peering.</p>
+      <div class="btn-row">
+        <a class="btn" href={url()}>Zur Startseite</a>
+        <a class="btn btn-secondary" href={url('analyzer')}>Zum Analyzer</a>
+      </div>
+    </div>
+  </article>
+</Base>

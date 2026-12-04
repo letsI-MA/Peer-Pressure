@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO_URL, url } from '../config.ts';
+---
+<Base
+  title="So misst du richtig"
+  nav="measure"
+  description="Server-IP eines Spiels herausfinden und Paketverlust nachweisen: mit WinMTR, pathping, mtr oder dem PeerPressure-Tool – inklusive Hinweisen zu UDP-Spielen."
+>
+  <article class="wrap page">
+    <div class="prose">
+      <p class="eyebrow">Anleitung</p>
+      <h1>So misst du richtig</h1>
+      <p class="lead">
+        Eine gute Messung braucht drei Dinge: die richtige Ziel-IP, genug Zeit und den richtigen Moment. Hier erfährst
+        du, wie du alle drei hinbekommst – unter Windows, Linux und macOS.
+      </p>
+
+      <nav class="toc" aria-label="Inhalt dieser Seite">
+        <strong>Auf dieser Seite</strong>
+        <ul>
+          <li><a href="#grundregeln">Grundregeln</a></li>
+          <li><a href="#server-ip">Die Server-IP eines Spiels herausfinden</a></li>
+          <li><a href="#udp">Warum UDP-Spiele schwieriger sind</a></li>
+          <li><a href="#tool">Mit dem PeerPressure-Tool (Windows)</a></li>
+          <li><a href="#winmtr">Mit WinMTR (Windows)</a></li>
+          <li><a href="#pathping">Mit pathping (Windows, eingebaut)</a></li>
+          <li><a href="#mtr">Mit mtr (Linux, macOS)</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="grundregeln">Grundregeln</h2>
+      <ol class="steps">
+        <li><strong>Miss, wenn das Problem auftritt.</strong> Läuft abends alles schlecht, bringt eine Messung am Vormittag nichts. Ideal: eine Messung zur „guten“ und eine zur „schlechten“ Zeit.</li>
+        <li><strong>Miss lange genug.</strong> Mindestens 5 Minuten, besser 10 – also 300 bis 600 Pakete. Mit 10 Paketen ist ein verlorenes Paket gleich „10 % Verlust“.</li>
+        <li><strong>Per LAN-Kabel messen,</strong> wenn möglich. So schließt du WLAN als Ursache aus. Wenn du normalerweise per WLAN spielst, miss zusätzlich einmal per WLAN – der Unterschied ist aufschlussreich.</li>
+        <li><strong>Das richtige Ziel wählen:</strong> den Spielserver, mit dem du gerade verbunden bist – nicht die Webseite des Spiels und nicht den Launcher.</li>
+        <li><strong>Eine Gegenprobe</strong> zu einem neutralen Ziel (z. B. <code>1.1.1.1</code>) zeigt, ob das Problem nur auf dem Weg zum Spiel auftritt.</li>
+      </ol>
+
+      <h2 id="server-ip">Die Server-IP eines Spiels herausfinden</h2>
+      <p>Die IP ändert sich je nach Region, Instanz oder Match. Ermittle sie deshalb, während du im Spiel bist.</p>
+      <h3>Windows: Ressourcenmonitor (ohne Zusatzprogramme)</h3>
+      <ol>
+        <li>Spiel starten und in eine Partie bzw. auf den Server gehen.</li>
+        <li><kbd>Windows</kbd> + <kbd>R</kbd> drücken, <code>resmon</code> eingeben, Enter.</li>
+        <li>Reiter <strong>Netzwerk</strong> öffnen und unter „Prozesse mit Netzwerkaktivität“ den Haken beim Spiel setzen.</li>
+        <li>Unter <strong>TCP-Verbindungen</strong> bzw. <strong>Netzwerkaktivität</strong> stehen die Gegenstellen („Remoteadresse“ bzw. „Adresse“).</li>
+        <li>Adressen mit Port 443 (HTTPS) sind meist Launcher, Shop oder Updates. Die Spielverbindung hat oft einen hohen, ungewöhnlichen Port und dauerhaft Datenverkehr.</li>
+      </ol>
+      <h3>Windows: Eingabeaufforderung</h3>
+      <pre><code>netstat -ano | findstr ESTABLISHED</code></pre>
+      <p>
+        Die letzte Spalte ist die Prozess-ID (PID). Im Task-Manager (Reiter „Details“) siehst du, welches Programm dazu
+        gehört. Das funktioniert nur für TCP – siehe nächster Abschnitt.
+      </p>
+
+      <h2 id="udp">Warum UDP-Spiele schwieriger sind</h2>
+      <p>
+        Viele schnelle Spiele (Shooter, Sprach-Chat) nutzen <strong>UDP</strong> statt TCP. UDP kennt keine
+        „Verbindung“: Pakete werden einfach verschickt, ohne vorher eine Verbindung aufzubauen. Deshalb zeigt Windows
+        bei UDP nur den eigenen Port an, nicht die Gegenstelle – <code>netstat</code> und ähnliche Befehle helfen hier nicht weiter.
+      </p>
+      <p>Es gibt drei Wege, trotzdem an die Server-IP zu kommen:</p>
+      <ol>
+        <li><strong>Bekannte Server-Bereiche:</strong> Für manche Spiele sind die IP-Bereiche der Server bekannt. Das PeerPressure-Tool schlägt sie aus unseren <a href={url('netze-spiele')}>Daten</a> vor.</li>
+        <li><strong>Ressourcenmonitor:</strong> Im Reiter „Netzwerk“ unter <strong>Netzwerkaktivität</strong> erscheinen auch UDP-Gegenstellen mit ihrem Datenverkehr. Die Adresse mit dem stetigen Verkehr während des Spiels ist meist der Server.</li>
+        <li><strong>Kurzer Mitschnitt (fortgeschritten):</strong> Windows bringt das Werkzeug <code>pktmon</code> mit. Das PeerPressure-Tool kann damit – nur mit deiner Zustimmung und Administratorrechten – etwa 15 Sekunden lang ausschließlich die Kopfdaten der Pakete mitschneiden, die Gegenstelle ermitteln und den Mitschnitt sofort wieder löschen.</li>
+      </ol>
+      <div class="callout is-info">
+        <p class="callout-title">Und wenn der Server gar nicht auf Ping antwortet?</p>
+        <p>
+          Viele Spielserver verwerfen Pings (ICMP). Dann zeigt jede Messung am Ziel 100 % Verlust, obwohl das Spiel läuft.
+          Die Hops davor sind trotzdem aussagekräftig. Das PeerPressure-Tool misst in diesem Fall zusätzlich die
+          TCP-Verbindungszeit zum Spielport.
+        </p>
+      </div>
+
+      <h2 id="tool">Mit dem PeerPressure-Tool (Windows)</h2>
+      <div class="callout is-warn">
+        <p class="callout-title">In Arbeit</p>
+        <p>Das Mess-Tool (ein kommentiertes PowerShell-Skript) entsteht gerade. Diese Anleitung wird ergänzt, sobald es verfügbar ist.</p>
+      </div>
+      <p>Geplant ist:</p>
+      <ul>
+        <li>Alle laufenden Programme mit Netzwerkverbindungen anzeigen – bekannte Spiele mit Namen, alle anderen trotzdem wählbar.</li>
+        <li>Die wahrscheinliche Spielverbindung automatisch vorschlagen (mit Begründung) – du bestätigst.</li>
+        <li>MTR-ähnliche Messung, auf Wunsch mit Vergleichsziel, ohne Administratorrechte.</li>
+        <li>Ergebnis als Datei, die du im <a href={url('analyzer')}>Analyzer</a> auswerten kannst. Nichts wird automatisch verschickt.</li>
+      </ul>
+      <p>Den Quellcode findest du auf <a href={REPO_URL}>GitHub</a>.</p>
+
+      <h2 id="winmtr">Mit WinMTR (Windows)</h2>
+      <p>
+        WinMTR ist ein kostenloses Open-Source-Programm, das Traceroute und Ping kombiniert. Es zeigt für jeden Hop
+        Verlust und Latenz an.
+      </p>
+      <ol>
+        <li>WinMTR herunterladen und entpacken (keine Installation nötig).</li>
+        <li>Unter <strong>Host</strong> die Server-IP eintragen.</li>
+        <li>Unter <strong>Options</strong> das Intervall auf 1 Sekunde lassen; „Resolve names“ kann an bleiben.</li>
+        <li><strong>Start</strong> klicken, spielen, nach 5–10 Minuten <strong>Stop</strong>.</li>
+        <li><strong>Export TEXT</strong> wählen, Datei speichern – und im <a href={url('analyzer')}>Analyzer</a> einfügen.</li>
+      </ol>
+
+      <h2 id="pathping">Mit pathping (Windows, eingebaut)</h2>
+      <p>pathping ist in Windows enthalten. Es ermittelt zuerst den Weg und sendet dann an jeden Hop 100 Pings.</p>
+      <pre><code>pathping -n 80.239.145.96</code></pre>
+      <p>
+        <code>-n</code> verzichtet auf Namensauflösung (schneller). Die Messung dauert einige Minuten. Danach den
+        gesamten Text im Fenster markieren, kopieren (<kbd>Strg</kbd> + <kbd>C</kbd> bzw. Rechtsklick) und einfügen.
+        Mit <code>-q 300</code> sendet pathping 300 statt 100 Pakete pro Hop – genauer, aber dreimal so lang.
+      </p>
+
+      <h2 id="mtr">Mit mtr (Linux, macOS)</h2>
+      <p>Installation: <code>sudo apt install mtr-tiny</code> (Debian/Ubuntu) bzw. <code>brew install mtr</code> (macOS).</p>
+      <pre><code>mtr -rwbz -c 300 80.239.145.96</code></pre>
+      <ul>
+        <li><code>-r</code> Report am Ende, <code>-w</code> lange Namen nicht abschneiden, <code>-b</code> Name und IP zeigen.</li>
+        <li><code>-z</code> zeigt die AS-Nummer (das Netz) jedes Hops. Dafür fragt mtr per DNS einen öffentlichen Dienst ab – lass es weg, wenn du das nicht möchtest.</li>
+        <li><code>-c 300</code> = 300 Durchläufe, bei einem Paket pro Sekunde also 5 Minuten.</li>
+        <li>Alternativ <code>--json</code> statt <code>-rwbz</code> – der Analyzer versteht beides.</li>
+      </ul>
+      <p>Unter macOS braucht mtr in der Regel <code>sudo</code>.</p>
+
+      <div class="btn-row">
+        <a class="btn" href={url('mtr-lesen')}>Weiter: So liest du das Ergebnis</a>
+        <a class="btn btn-secondary" href={url('analyzer')}>Direkt zum Analyzer</a>
+      </div>
+    </div>
+  </article>
+</Base>

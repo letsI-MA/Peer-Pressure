@@ -1,0 +1,73 @@
+---
+/**
+ * Latenz vs. Paketverlust vs. Jitter: je Zeile 8 Pakete, oben gesendet, unten angekommen.
+ */
+const xs = Array.from({ length: 8 }, (_, k) => 150 + k * 58);
+const rows = [
+  {
+    title: 'Latenz',
+    sub: 'alle kommen an, gleich spät',
+    shifts: [22, 22, 22, 22, 22, 22, 22, 22],
+    lost: [] as number[],
+  },
+  {
+    title: 'Paketverlust',
+    sub: 'einzelne Pakete fehlen',
+    shifts: [22, 22, 22, 22, 22, 22, 22, 22],
+    lost: [2, 5],
+  },
+  {
+    title: 'Jitter',
+    sub: 'Abstände schwanken',
+    shifts: [8, 40, 14, 50, 4, 34, 20, 46],
+    lost: [] as number[],
+  },
+];
+const H = 100;
+---
+<figure class="diagram">
+  <svg viewBox="0 0 640 330" role="img" aria-labelledby="plj-title plj-desc">
+    <title id="plj-title">Latenz, Paketverlust und Jitter im Vergleich</title>
+    <desc id="plj-desc">
+      Drei Zeilen mit je acht Paketen. Bei Latenz kommen alle Pakete gleich verzögert an. Bei Paketverlust
+      fehlen zwei Pakete. Bei Jitter kommen alle an, aber unterschiedlich spät.
+    </desc>
+    {rows.map((row, i) => {
+      const y0 = 20 + i * H;
+      return (
+        <g>
+          <text x="10" y={y0 + 32} class="svg-text" font-size="16" font-weight="700">{row.title}</text>
+          <text x="10" y={y0 + 52} class="svg-muted" font-size="12">{row.sub}</text>
+          <line x1="140" x2="630" y1={y0 + 14} y2={y0 + 14} class="svg-line" stroke-width="1" />
+          <line x1="140" x2="630" y1={y0 + 70} y2={y0 + 70} class="svg-line" stroke-width="1" />
+          {xs.map((x, k) => {
+            const lost = row.lost.includes(k);
+            const ax = x + row.shifts[k]!;
+            return (
+              <g>
+                <rect x={x - 5} y={y0 + 9} width="10" height="10" rx="2" class="svg-accent" />
+                {lost ? (
+                  <g class="svg-bad-stroke" stroke-width="2.5" stroke-linecap="round">
+                    <line x1={x} y1={y0 + 20} x2={x + 10} y2={y0 + 40} stroke-dasharray="3 3" />
+                    <line x1={x + 4} y1={y0 + 36} x2={x + 16} y2={y0 + 48} />
+                    <line x1={x + 16} y1={y0 + 36} x2={x + 4} y2={y0 + 48} />
+                  </g>
+                ) : (
+                  <g>
+                    <line x1={x} y1={y0 + 20} x2={ax} y2={y0 + 64} class="svg-line" stroke-width="1" stroke-dasharray="3 3" />
+                    <rect x={ax - 5} y={y0 + 65} width="10" height="10" rx="2" class="svg-ok" />
+                  </g>
+                )}
+              </g>
+            );
+          })}
+        </g>
+      );
+    })}
+    <text x="140" y="322" class="svg-muted" font-size="11">oben: gesendet · unten: angekommen · Zeit läuft nach rechts</text>
+  </svg>
+  <figcaption>
+    Ein guter Ping sagt nur etwas über die Verzögerung (Latenz). Für Spiele sind fehlende Pakete und schwankende
+    Abstände oft viel schlimmer – sie zeigen sich als Rubberbanding, Teleportieren oder Disconnects.
+  </figcaption>
+</figure>

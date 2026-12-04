@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME, url } from '../config.ts';
+---
+<Base
+  title={SITE_NAME}
+  nav="home"
+  description="Guter Ping, trotzdem Lags, Rubberbanding oder Disconnects? Oft steckt Paketverlust durch schlechtes Peering dahinter. Verständlich erklärt, richtig gemessen, direkt im Browser ausgewertet."
+>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Lags trotz gutem Ping?</p>
+        <h1 id="hero-title">Dein Ping ist super. Dein Spiel sieht das anders.</h1>
+        <p class="lead">
+          Rubberbanding, Teleportieren, plötzliche Disconnects – obwohl der Speedtest glänzt? Häufig verlieren
+          Pakete unterwegs, an der Übergabe zwischen deinem Provider und anderen Netzen. {SITE_NAME} erklärt,
+          warum das passiert, wie du es nachweist und was du tun kannst.
+        </p>
+        <div class="btn-row">
+          <a class="btn" href={url('analyzer')}>Messung auswerten</a>
+          <a class="btn btn-secondary" href={url('warum-ping')}>Erst mal verstehen</a>
+        </div>
+      </div>
+      <div class="card" aria-label="Beispiel: guter Ping, trotzdem Probleme">
+        <p class="eyebrow">Typisches Bild</p>
+        <div class="stat-row">
+          <div class="stat is-ok"><strong>14 ms</strong><span>Ping</span></div>
+          <div class="stat is-ok"><strong>250 Mbit/s</strong><span>Speedtest</span></div>
+          <div class="stat is-bad"><strong>6 %</strong><span>Paketverlust</span></div>
+        </div>
+        <p class="card-note">
+          Ping und Bandbreite sehen gut aus – aber jedes 16. Paket geht verloren. Für ein Online-Spiel ist das spürbar.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="start-title">
+      <h2 id="start-title">In vier Schritten zur Ursache</h2>
+      <div class="grid">
+        <a class="card" href={url('warum-ping')}>
+          <h3>1. Verstehen</h3>
+          <p>Latenz, Paketverlust und Jitter – und warum dein Provider den Weg zum Server bestimmt.</p>
+        </a>
+        <a class="card" href={url('messen')}>
+          <h3>2. Richtig messen</h3>
+          <p>Server-IP finden, mit WinMTR, mtr oder unserem Mess-Tool aufzeichnen – auch bei UDP-Spielen.</p>
+        </a>
+        <a class="card" href={url('mtr-lesen')}>
+          <h3>3. Ergebnis lesen</h3>
+          <p>Die eine Regel, die die meisten Forenbeiträge falsch machen – oder einfach den Analyzer nutzen.</p>
+        </a>
+        <a class="card" href={url('was-tun')}>
+          <h3>4. Handeln</h3>
+          <p>Heimnetz prüfen, Gegenprobe, VPN oder eigener Tunnel – und eine Störungsmeldung, die ankommt.</p>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="privacy-title" class="prose">
+      <h2 id="privacy-title">Deine Daten bleiben bei dir</h2>
+      <p>
+        Der Analyzer läuft komplett in deinem Browser. Nichts wird hochgeladen, es gibt keine Cookies, kein Tracking
+        und keine externen Schriften oder Skripte. Nur wenn du es ausdrücklich möchtest, schlägt die Seite die
+        Netze einzelner Router-Adressen bei der öffentlichen Datenbank RIPEstat nach – und zeigt dir vorher genau,
+        welche Adressen das sind.
+      </p>
+      <p class="callout">
+        <span class="callout-title">Warum „{SITE_NAME}“?</span>
+        Netze tauschen Verkehr über <strong>Peering</strong> aus. Wenn sich zwei Netze dabei gegenseitig unter Druck
+        setzen und keiner die Leitung erweitern will, landest du mittendrin – Gruppenzwang auf Netzwerkebene. Die
+        Inhalte hier bleiben trotzdem sachlich: Aussagen über einzelne Netze nur mit Quelle.
+      </p>
+    </section>
+  </div>
+</Base>

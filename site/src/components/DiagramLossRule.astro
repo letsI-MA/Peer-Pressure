@@ -1,0 +1,73 @@
+---
+/** Die wichtigste Regel: Nur Verlust, der bis zum Ziel anhält, zählt. Zwei Mini-Diagramme im Vergleich. */
+const cases = [
+  {
+    title: 'Harmlos: Rate-Limiting',
+    note: 'Verlust nur an Hop 3, danach wieder 0 %',
+    loss: [0, 0, 40, 0, 0, 0],
+    persistentFrom: -1,
+  },
+  {
+    title: 'Echtes Problem',
+    note: 'Verlust ab Hop 4 bis zum Ziel',
+    loss: [0, 0, 0, 8, 7, 8],
+    persistentFrom: 3,
+  },
+];
+const W = 300;
+const barW = 30;
+const maxH = 110;
+const scale = maxH / 40;
+---
+<figure class="diagram">
+  <svg viewBox="0 0 640 230" role="img" aria-labelledby="rule-title rule-desc">
+    <title id="rule-title">Nur Verlust, der bis zum Ziel anhält, zählt</title>
+    <desc id="rule-desc">
+      Links: Hop 3 zeigt 40 Prozent Verlust, alle folgenden Hops null Prozent – das ist harmloses Rate-Limiting.
+      Rechts: ab Hop 4 zeigen alle Hops bis zum Ziel etwa 8 Prozent Verlust – das ist ein echtes Problem.
+    </desc>
+    {cases.map((c, i) => {
+      const x0 = 20 + i * (W + 20);
+      const base = 165;
+      return (
+        <g>
+          <text x={x0} y="22" class="svg-text" font-size="15" font-weight="700">{c.title}</text>
+          <text x={x0} y="40" class="svg-muted" font-size="12">{c.note}</text>
+          {c.persistentFrom >= 0 && (
+            <rect
+              x={x0 + 10 + c.persistentFrom * 46 - 6}
+              y="52"
+              width={(c.loss.length - c.persistentFrom) * 46 + 2}
+              height={base - 52 + 4}
+              rx="6"
+              class="svg-zone-bad"
+            />
+          )}
+          <line x1={x0} x2={x0 + W - 10} y1={base} y2={base} class="svg-line" stroke-width="1.5" />
+          {c.loss.map((l, k) => {
+            const h = Math.max(l * scale, l > 0 ? 3 : 0);
+            const bx = x0 + 10 + k * 46;
+            const cls = l === 0 ? 'svg-ok' : k >= c.persistentFrom && c.persistentFrom >= 0 ? 'svg-bad' : 'svg-warn';
+            return (
+              <g>
+                {l > 0 ? (
+                  <rect x={bx} y={base - h} width={barW} height={h} rx="3" class={cls} />
+                ) : (
+                  <rect x={bx} y={base - 3} width={barW} height="3" rx="1" class="svg-ok" />
+                )}
+                <text x={bx + barW / 2} y={base - h - 6} text-anchor="middle" class="svg-text" font-size="11">{l} %</text>
+                <text x={bx + barW / 2} y={base + 18} text-anchor="middle" class="svg-muted" font-size="11">
+                  {k === c.loss.length - 1 ? 'Ziel' : `Hop ${k + 1}`}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption>
+    Router beantworten Pings an sich selbst nur nebenbei und drosseln sie. Echte Daten leiten sie trotzdem
+    normal weiter. Deshalb gilt: Verlust an einem Zwischen-Hop zählt nur, wenn er sich bis zum Ziel fortsetzt.
+  </figcaption>
+</figure>

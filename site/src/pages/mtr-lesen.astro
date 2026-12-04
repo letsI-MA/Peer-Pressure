@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import DiagramLossRule from '../components/DiagramLossRule.astro';
+import { url } from '../config.ts';
+
+const exRateLimit = `HOST: pc                          Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- fritz.box                   0.0%   300    1.0   1.2   0.6   5.1   0.4
+  2.|-- p3e9bf337.dip0.t-ipconnect  0.0%   300    8.9   9.1   7.4  22.0   1.0
+  3.|-- f-ed12-i.F.DE.NET.DTAG.DE  38.0%   300   11.0  24.0   9.0 181.0  19.2
+  4.|-- ffm-b11-link.ip.twelve99.n  0.0%   300   11.0  11.4  10.1  30.0   1.1
+  5.|-- ffm-bb2-link.ip.twelve99.n 14.0%   300   12.0  19.0  10.2 140.0  14.7
+  6.|-- ???                        100.0   300    0.0   0.0   0.0   0.0   0.0
+  7.|-- 80.239.145.96               0.0%   300   18.0  18.3  17.1  33.0   1.3`;
+
+const exPeering = `HOST: pc                          Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- fritz.box                   0.0%   300    0.6   0.7   0.4   2.1   0.2
+  2.|-- p3e9bf337.dip0.t-ipconnect  0.0%   300    8.4   8.6   7.6  14.2   0.8
+  3.|-- f-ed12-i.F.DE.NET.DTAG.DE   0.0%   300    9.9  10.2   9.1  21.7   1.4
+  4.|-- ffm-bb2-link.ip.twelve99.n  7.3%   300   11.2  12.9  10.4  48.0   4.2
+  5.|-- ffm-b5-link.ip.twelve99.ne  6.7%   300   12.0  13.1  10.9  51.3   4.4
+  6.|-- core22.fsn1.hetzner.com     6.3%   300   18.3  19.0  17.6  58.2   4.1
+  7.|-- static.88-198-10-20.client  6.0%   300   18.6  19.2  17.8  57.9   4.0`;
+
+const exWlan = `HOST: laptop                      Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- _gateway                    4.5%   200    3.1  12.4   1.2 187.3  24.1
+  2.|-- p3e9bf337.dip0.t-ipconnect  5.0%   200   11.8  21.0   7.9 196.0  23.9
+  3.|-- f-ed12-i.F.DE.NET.DTAG.DE   4.5%   200   14.2  22.3   9.3 201.4  24.4
+  4.|-- ffm-bb2-link.ip.twelve99.n  4.0%   200   15.1  23.5  10.6 188.8  23.7
+  5.|-- static.88-198-10-20.client  4.5%   200   27.4  30.1  17.9 210.6  25.0`;
+---
+<Base
+  title="So liest du einen MTR-Log"
+  nav="read"
+  description="Die wichtigste Regel beim Lesen von MTR-, WinMTR- und pathping-Ergebnissen: Nur Verlust, der bis zum Ziel anhält, zählt. Mit Beispielen."
+>
+  <article class="wrap page">
+    <div class="prose">
+      <p class="eyebrow">Auswerten</p>
+      <h1>So liest du einen MTR-Log</h1>
+      <p class="lead">
+        In Foren sieht man ständig Screenshots mit „40 % Verlust bei Hop 3!“. Meistens ist das harmlos. Eine Regel
+        reicht, um die meisten Fehlinterpretationen zu vermeiden.
+      </p>
+
+      <h2>Die Spalten</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Spalte</th><th>Bedeutung</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Hop / Nr.</td><td>Position auf dem Weg. 1 ist meist dein Router, die letzte Zeile das Ziel.</td></tr>
+            <tr><td>Host</td><td>Name oder IP des Routers. <code>???</code> bzw. „No response from host“: Dieser Router antwortet nicht auf Pings.</td></tr>
+            <tr><td>Loss% / Verlust</td><td>Anteil der Pings, die dieser Router nicht beantwortet hat.</td></tr>
+            <tr><td>Snt / Sent</td><td>Gesendete Pings – je mehr, desto aussagekräftiger.</td></tr>
+            <tr><td>Best / Avg / Wrst</td><td>Schnellste, durchschnittliche und langsamste Antwort in ms.</td></tr>
+            <tr><td>StDev</td><td>Standardabweichung: wie stark die Antwortzeit schwankt (Jitter).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Die wichtigste Regel</h2>
+      <div class="callout">
+        <p class="callout-title">Nur Verlust, der bis zum Ziel anhält, zählt.</p>
+        <p>
+          Zeigt ein Hop Verlust, die Hops danach aber nicht, dann verliert dieser Router keine echten Daten – er
+          beantwortet nur nicht jeden Ping. Problematisch ist Verlust erst, wenn er an einem Hop beginnt und sich bei{' '}
+          <em>allen</em> folgenden Hops bis zum Ziel fortsetzt.
+        </p>
+      </div>
+    </div>
+
+    <DiagramLossRule />
+
+    <div class="prose">
+      <p>
+        Warum? Router sind darauf gebaut, Pakete <em>weiterzuleiten</em> – das erledigt spezialisierte Hardware sehr
+        schnell. Einen Ping <em>an den Router selbst</em> beantwortet dagegen dessen Prozessor, nebenbei und mit
+        niedriger Priorität. Viele Router begrenzen solche Antworten bewusst (ICMP-Rate-Limiting). Das gleiche gilt
+        für die Latenz: Ein Zwischen-Hop mit hohen „Worst“-Werten ist kein Problem, solange das Ziel unauffällig ist.
+      </p>
+
+      <h2>Beispiel 1: Die Rate-Limiting-Falle</h2>
+      <pre><code>{exRateLimit}</code></pre>
+      <p>
+        Hop 3 zeigt 38 %, Hop 5 zeigt 14 % – aber Hop 4 und das Ziel zeigen 0 %. Der Verlust setzt sich nicht fort.{' '}
+        <strong>Ergebnis: alles in Ordnung.</strong> Hop 6 antwortet gar nicht (<code>???</code>), auch das ist
+        unbedenklich, weil das Ziel danach antwortet.
+      </p>
+
+      <h2>Beispiel 2: Problem an einer Übergabe</h2>
+      <pre><code>{exPeering}</code></pre>
+      <p>
+        Bis Hop 3 (Netz des Providers, erkennbar am Namen) 0 %. Ab Hop 4 – dem ersten Router eines anderen Netzes – rund
+        6–7 % bis zum Ziel. <strong>Ergebnis: Verlust an der Übergabe zwischen dem Provider und dem nächsten Netz.</strong>{' '}
+        Typisch für einen überlasteten Peering- oder Transit-Punkt. Hier hilft eine Störungsmeldung mit genau dieser
+        Messung.
+      </p>
+
+      <h2>Beispiel 3: Problem im Heimnetz</h2>
+      <pre><code>{exWlan}</code></pre>
+      <p>
+        Der Verlust beginnt schon bei Hop 1 – deinem eigenen Router – und die Antwortzeiten dort schwanken stark (StDev
+        24 ms, Spitzen bis 187 ms). <strong>Ergebnis: Ursache im Heimnetz,</strong> sehr oft WLAN. Gegenprobe per
+        LAN-Kabel machen.
+      </p>
+
+      <h2>Weitere Stolperfallen</h2>
+      <details class="faq">
+        <summary>Das Ziel zeigt 100 % Verlust, das Spiel läuft aber</summary>
+        <p>
+          Der Server beantwortet keine Pings – das ist bei Spielservern häufig gewollt. Dann sind nur die Hops davor
+          aussagekräftig. Für eine Aussage über die Spielverbindung selbst braucht es eine TCP- oder UDP-Messung (das
+          PeerPressure-Tool misst TCP automatisch mit).
+        </p>
+      </details>
+      <details class="faq">
+        <summary>Verlust nur in der letzten Zeile</summary>
+        <p>
+          Entweder geht wirklich am Ziel etwas verloren, oder der Server drosselt Pings selbst. Vergleiche mit dem
+          Spielgefühl und – wenn möglich – einer TCP-Messung.
+        </p>
+      </details>
+      <details class="faq">
+        <summary>Die Latenz springt plötzlich um 80 ms nach oben und bleibt dort</summary>
+        <p>
+          Das ist meist Entfernung, kein Fehler – zum Beispiel, wenn die Route nach Nordamerika geht. Spannend wird es,
+          wenn der Server eigentlich in Europa steht. Dann nimmt die Route einen Umweg.
+        </p>
+      </details>
+      <details class="faq">
+        <summary>Mit 10 Paketen habe ich 10 % Verlust</summary>
+        <p>Das ist ein einziges verlorenes Paket. Miss mindestens 5 Minuten (300 Pakete), sonst sind die Prozentwerte zufällig.</p>
+      </details>
+      <details class="faq">
+        <summary>Unterschiedliche Prozentwerte im Verlauf (z. B. 7 %, 5 %, 6 %)</summary>
+        <p>Normale Schwankung. Entscheidend ist, dass ab einem Hop alle folgenden deutlich über 0 % liegen.</p>
+      </details>
+
+      <div class="btn-row">
+        <a class="btn" href={url('analyzer')}>Eigenes Ergebnis auswerten lassen</a>
+        <a class="btn btn-secondary" href={url('was-tun')}>Weiter: Was kannst du tun?</a>
+      </div>
+    </div>
+  </article>
+</Base>

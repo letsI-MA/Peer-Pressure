@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../config.ts';
+import { createT } from '../i18n/index.ts';
+import networksData from '../../../data/networks.json';
+import gamesData from '../../../data/games.json';
+import type { NetworkEntry, NetworkType } from '../analyzer/networks.ts';
+
+interface GameEntry {
+  id: string;
+  name: string;
+  processes?: string[];
+  connections?: Array<{ protocol: string; ports?: string; purpose?: string; status?: string }>;
+  servers?: Array<{ region: string; ips?: string[]; ranges?: string[]; note?: Record<string, string> }>;
+  networks?: string[];
+  todo?: string[];
+  sources?: Array<{ url: string; title?: string; date: string }>;
+}
+
+const t = createT('de');
+const networks = networksData.networks as NetworkEntry[];
+const games = gamesData.games as GameEntry[];
+const byId = new Map(networks.map((n) => [n.id, n]));
+
+const typeOrder: NetworkType[] = ['isp', 'carrier', 'cloud', 'cdn', 'game', 'hoster', 'ixp', 'other'];
+const groups = typeOrder
+  .map((type) => ({ type, items: networks.filter((n) => n.type === type).sort((a, b) => a.name.localeCompare(b.name, 'de')) }))
+  .filter((g) => g.items.length > 0);
+const issues = networks.flatMap((n) => (n.issues ?? []).map((issue) => ({ net: n, issue })));
+const dateDe = (d: string) => d.split('-').reverse().join('.');
+---
+<Base
+  title="Netze & Spiele"
+  nav="networks"
+  description="Welche Netze auf dem Weg zu deinem Spiel liegen: Provider, Carrier, Clouds, CDNs und Spiele-Netze mit AS-Nummern und Quellen – plus Zusatzinfos zu einzelnen Spielen."
+>
+  <article class="wrap page">
+    <div class="prose">
+      <p class="eyebrow">Daten</p>
+      <h1>Netze &amp; Spiele</h1>
+      <p class="lead">
+        Der Analyzer und das Mess-Tool funktionieren mit <strong>jedem</strong> Spiel und Dienst. Die Daten hier
+        helfen nur, Ergebnisse verständlicher zu machen: Sie geben Netzen einen Namen und liefern Hinweise zu bekannten
+        Problemen.
+      </p>
+      <p>
+        Alle Angaben stehen mit Quelle und Datum in der Datei <code>data/networks.json</code> bzw.{' '}
+        <code>data/games.json</code> im Projekt (Lizenz CC BY 4.0). Fehlt etwas oder ist etwas falsch?{' '}
+        <a href={url('mitmachen')}>Hilf mit!</a>
+      </p>
+    </div>
+
+    <h2 id="netze">Netze</h2>
+    {groups.map((g) => (
+      <div class="table-wrap">
+        <table>
+          <caption>{t(`analyzer.netType.${g.type}`)}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">AS-Nummer</th>
+              <th scope="col">Erkennung</th>
+              <th scope="col">Hinweis</th>
+              <th scope="col">Quelle</th>
+            </tr>
+          </thead>
+          <tbody>
+            {g.items.map((n) => (
+              <tr id={`netz-${n.id}`}>
+                <th scope="row">{n.name} {n.country && <span class="badge">{n.country}</span>}</th>
+                <td>
+                  {(n.asn ?? []).length > 0 ? (n.asn ?? []).map((a) => `AS${a}`).join(', ') : '–'}{' '}
+                  {n.asnStatus === 'unverified' && <span class="badge is-warn">zu verifizieren</span>}
+                </td>
+                <td>{(n.rdns ?? []).length > 0 ? (n.rdns ?? []).map((d) => <code>{`*.${d}`}</code>) : '–'}</td>
+                <td>{n.notes?.de ?? ''}</td>
+                <td>
+                  {(n.sources ?? []).map((s) => (
+                    <a href={s.url} rel="noopener">{s.title ?? 'Quelle'}</a>
+                  ))}
+                  {(n.sources ?? []).length > 0 && <br />}
+                  <small>{(n.sources ?? [])[0] && `Stand ${dateDe(n.sources![0]!.date)}`}</small>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+
+    <div class="prose">
+      <h2 id="probleme">Bekannte Probleme</h2>
+      {issues.length === 0 ? (
+        <p>
+          Aktuell sind keine belegten Probleme eingetragen. Wir nehmen nur Hinweise mit nachprüfbarer Quelle auf
+          (z. B. Stellungnahmen der Netze, Störungsmeldungen, Fachpresse).
+        </p>
+      ) : (
+        <ul>
+          {issues.map(({ net, issue }) => (
+            <li>
+              <strong>{net.name}</strong>
+              {issue.with?.length ? ` ↔ ${issue.with.map((w) => byId.get(w)?.name ?? w).join(', ')}` : ''}:{' '}
+              {issue.summary.de}{' '}
+              {issue.sources.map((s) => (
+                <>{' '}<a href={s.url} rel="noopener">[{s.title ?? 'Quelle'}, {dateDe(s.date)}]</a></>
+              ))}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <h2 id="spiele">Spiele &amp; Dienste</h2>
+      <p>
+        Zusatzinfos zu einzelnen Spielen: Programmnamen (damit das Mess-Tool sie mit Namen anzeigt), Protokolle und
+        bekannte Server-Bereiche. Besonders bei UDP-Spielen helfen bekannte IP-Bereiche, den Server zu finden.
+      </p>
+    </div>
+    <div class="grid">
+      {games.map((game) => (
+        <section class="card" aria-labelledby={`spiel-${game.id}-title`} id={`spiel-${game.id}`}>
+          <h3 id={`spiel-${game.id}-title`}>{game.name}</h3>
+          <dl>
+            {game.processes?.length ? (<><dt>Prozess</dt><dd>{game.processes.map((p) => <code>{p}</code>)}</dd></>) : null}
+            {game.connections?.map((c) => (
+              <>
+                <dt>{c.purpose ?? 'Verbindung'}</dt>
+                <dd>
+                  {c.protocol}{c.ports ? `, Ports ${c.ports}` : ''}{' '}
+                  {c.status === 'unverified' && <span class="badge is-warn">zu verifizieren</span>}
+                </dd>
+              </>
+            ))}
+            {game.servers?.map((s) => (
+              <>
+                <dt>Server {s.region}</dt>
+                <dd>
+                  {[...(s.ips ?? []), ...(s.ranges ?? [])].map((ip) => <code>{ip}</code>)}
+                  {s.note?.de && <><br /><small>{s.note.de}</small></>}
+                </dd>
+              </>
+            ))}
+            <dt>Netze</dt>
+            <dd>
+              {game.networks?.length
+                ? game.networks.map((id) => <a href={`#netz-${id}`}>{byId.get(id)?.name ?? id}</a>)
+                : <span class="badge is-warn">noch offen</span>}
+            </dd>
+          </dl>
+          {game.todo?.length ? (
+            <p><small>Offen: {game.todo.join(' · ')}</small></p>
+          ) : null}
+        </section>
+      ))}
+    </div>
+  </article>
+</Base>

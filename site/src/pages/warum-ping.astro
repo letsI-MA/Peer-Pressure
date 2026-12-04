@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import DiagramPeering from '../components/DiagramPeering.astro';
+import DiagramPingLossJitter from '../components/DiagramPingLossJitter.astro';
+import { url } from '../config.ts';
+---
+<Base
+  title="Warum guter Ping nicht reicht"
+  nav="why"
+  description="Latenz, Paketverlust und Jitter verständlich erklärt – und warum Peering und das Routing deines Providers über Lags entscheiden können."
+>
+  <article class="wrap page">
+    <div class="prose">
+      <p class="eyebrow">Grundlagen</p>
+      <h1>Warum guter Ping nicht reicht</h1>
+      <p class="lead">
+        Der Ping-Wert misst nur eine von drei Größen, die für Online-Spiele zählen. Die beiden anderen – Paketverlust
+        und Jitter – sieht man im Speedtest nicht. Genau sie sind aber oft schuld an Lags.
+      </p>
+
+      <nav class="toc" aria-label="Inhalt dieser Seite">
+        <strong>Auf dieser Seite</strong>
+        <ul>
+          <li><a href="#drei-werte">Latenz, Paketverlust, Jitter</a></li>
+          <li><a href="#weg">Der Weg deiner Daten</a></li>
+          <li><a href="#peering">Was ist Peering?</a></li>
+          <li><a href="#provider">Warum der Provider eine Rolle spielt</a></li>
+          <li><a href="#symptome">Typische Symptome</a></li>
+        </ul>
+      </nav>
+
+      <h2 id="drei-werte">Latenz, Paketverlust, Jitter</h2>
+      <p>Ein Online-Spiel schickt viele Male pro Sekunde kleine Datenpakete hin und her. Drei Dinge entscheiden, wie sich das anfühlt:</p>
+      <dl>
+        <dt><strong>Latenz („Ping“)</strong></dt>
+        <dd>
+          <p>Wie lange ein Paket zum Server und zurück braucht, in Millisekunden (ms). 10–40 ms sind innerhalb Deutschlands
+          üblich. Eine gleichbleibende Latenz gleichen Spiele gut aus.</p>
+        </dd>
+        <dt><strong>Paketverlust</strong></dt>
+        <dd>
+          <p>Wie viele Pakete unterwegs verloren gehen, in Prozent. Schon 1–2 % können sich bemerkbar machen, ab etwa 5 %
+          wird es für die meisten Spiele deutlich: Gegner springen, Eingaben „verschwinden“, die Verbindung bricht ab.</p>
+        </dd>
+        <dt><strong>Jitter</strong></dt>
+        <dd>
+          <p>Wie stark die Latenz schwankt. Kommen Pakete mal nach 15 ms, mal nach 120 ms an, wirkt das Spiel ruckelig,
+          obwohl der Durchschnitts-Ping gut ist.</p>
+        </dd>
+      </dl>
+    </div>
+
+    <DiagramPingLossJitter />
+
+    <div class="prose">
+      <p>
+        Ein normaler Ping-Test schickt nur wenige Pakete. Gehen dabei zufällig keine verloren und ist die Leitung gerade
+        ruhig, sieht alles bestens aus. Paketverlust durch Überlastung tritt aber oft nur zu bestimmten Zeiten auf –
+        typischerweise abends, wenn viele gleichzeitig streamen und spielen.
+      </p>
+
+      <h2 id="weg">Der Weg deiner Daten</h2>
+      <p>
+        Zwischen deinem PC und dem Spielserver liegen meist 8 bis 15 Router („Hops“). Sie gehören zu verschiedenen
+        Netzen: deinem Heimnetz, dem Netz deines Internetproviders, oft einem oder mehreren Durchleitungsnetzen
+        (Carrier) und schließlich dem Netz des Rechenzentrums, in dem der Spielserver steht.
+      </p>
+    </div>
+
+    <DiagramPeering />
+
+    <div class="prose">
+      <h2 id="peering">Was ist Peering?</h2>
+      <p>
+        Das Internet ist ein Verbund aus zehntausenden eigenständigen Netzen. Jedes davon hat eine Nummer, die{' '}
+        <strong>AS-Nummer</strong> (Autonomes System). Damit Daten von einem Netz ins andere kommen, müssen die Netze
+        miteinander verbunden sein. Dafür gibt es zwei Grundformen:
+      </p>
+      <ul>
+        <li>
+          <strong>Peering:</strong> Zwei Netze verbinden sich direkt – an einem Internet-Knoten (z. B. einem großen
+          Austauschpunkt in Frankfurt) oder über eine eigene Leitung. Oft kostenlos, manchmal gegen Gebühr („bezahltes
+          Peering“).
+        </li>
+        <li>
+          <strong>Transit:</strong> Ein Netz kauft bei einem großen Carrier den Zugang „zum Rest des Internets“. Der
+          Carrier leitet die Daten dann weiter.
+        </li>
+      </ul>
+      <p>
+        Jede dieser Verbindungen hat eine begrenzte Kapazität. Wird sie nicht rechtzeitig erweitert, stauen sich zu
+        Spitzenzeiten die Pakete – und ein Teil wird verworfen. Das betrifft dann alle Kunden, deren Verkehr über genau
+        diesen Übergabepunkt läuft, egal wie schnell ihr eigener Anschluss ist.
+      </p>
+
+      <h2 id="provider">Warum der Provider eine Rolle spielt</h2>
+      <p>
+        Über welche Übergabepunkte der Verkehr in andere Netze fließt, entscheidet in erster Linie dein Provider (für
+        den Hinweg) und das Zielnetz (für den Rückweg). Provider verhandeln mit anderen Netzen über Peering und Transit,
+        und dabei geht es auch um Geld. Daher kann es vorkommen, dass ein Spiel bei Kunden eines Providers abends hakt,
+        während es bei anderen Providern einwandfrei läuft – obwohl Spielserver und Anschlüsse in Ordnung sind.
+      </p>
+      <div class="callout is-info">
+        <p class="callout-title">Hin- und Rückweg können verschieden sein</p>
+        <p>
+          Die Route vom Server zu dir muss nicht dieselbe sein wie die von dir zum Server. Eine Messung von deinem PC
+          aus sieht nur den Hinweg vollständig. Verlust auf dem Rückweg zeigt sich trotzdem – als Verlust am Ziel –,
+          lässt sich aber nicht genau verorten.
+        </p>
+      </div>
+
+      <h2 id="symptome">Typische Symptome</h2>
+      <ul>
+        <li>Rubberbanding: Spielfigur oder Gegner springen zurück.</li>
+        <li>Treffer zählen nicht, Fähigkeiten lösen verzögert aus.</li>
+        <li>Kurze „Freezes“ oder Disconnects, besonders zu bestimmten Tageszeiten.</li>
+        <li>Sprach-Chat (z. B. Discord) klingt abgehackt oder roboterhaft.</li>
+        <li>Mit Handy-Hotspot oder VPN läuft es plötzlich rund.</li>
+      </ul>
+      <p>Treffen mehrere Punkte zu, lohnt sich eine Messung.</p>
+      <div class="btn-row">
+        <a class="btn" href={url('messen')}>Weiter: So misst du richtig</a>
+      </div>
+    </div>
+  </article>
+</Base>
