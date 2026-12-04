@@ -160,6 +160,18 @@ describe('PeerPressure-JSON', () => {
     assert.equal(t.tcp?.avg, 18.4);
   });
 
+  test('anonymisierte Hops (redacted) zaehlen nicht als stumm', () => {
+    const hop = (n: number, ip: string | null, redacted?: string) => ({ hop: n, ip, host: null, asn: null, sent: 10, recv: 10, lossPct: 0, last: 1, best: 1, avg: 1, worst: 2, stdev: 0.1, ...(redacted ? { redacted } : {}) });
+    const json = JSON.stringify({ format: 'peerpressure-trace', version: 1, anonymized: true, target: { ip: '1.1.1.1' },
+      hops: [hop(1, null, 'private'), hop(2, '62.155.245.x', 'isp'), hop(3, '1.1.1.1')] });
+    const t = parseTrace(json);
+    assert.equal(t.hops[0]!.redacted, 'private');
+    assert.equal(t.hops[0]!.noReply, false);
+    assert.equal(t.hops[0]!.avg, 1);
+    assert.equal(t.hops[1]!.redacted, 'isp');
+    assert.equal(t.hops[2]!.redacted, undefined);
+  });
+
   test('falsche Version wird abgelehnt', () => {
     const json = JSON.stringify({ format: 'peerpressure-trace', version: 99, hops: [] });
     assert.throws(() => parseTrace(json), (e) => e instanceof ParseError && e.code === 'invalid');

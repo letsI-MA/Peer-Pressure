@@ -73,7 +73,9 @@ export function parsePeerPressure(obj: unknown): Trace {
     hop.sent = num(raw.sent as number);
     hop.recv = num(raw.recv as number);
     hop.lossPct = round1(num(raw.lossPct as number) ?? 0);
-    hop.noReply = hop.ip === null && hop.host === null;
+    // Vom Tool anonymisierte Hops: Adresse entfernt/maskiert, aber der Router hat geantwortet.
+    if (raw.redacted === 'private' || raw.redacted === 'isp' || raw.redacted === 'self') hop.redacted = raw.redacted;
+    hop.noReply = hop.ip === null && hop.host === null && !hop.redacted;
     if (hop.recv !== 0 && !hop.noReply) {
       hop.last = num(raw.last as number);
       hop.best = num(raw.best as number);

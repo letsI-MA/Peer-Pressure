@@ -44,6 +44,9 @@ Zusätzliche optionale Felder:
 
 - `target.role`: `"game"` (gewähltes Ziel) oder `"reference"` (Vergleichsziel, z. B. 1.1.1.1)
 - `hops[].asName`: Name des AS, wenn der Nutzer dem AS-Lookup zugestimmt hat
+- `hops[].redacted`: nur in anonymisierten Dateien – `"private"` (Heimnetz, `ip`/`host` = `null`),
+  `"isp"` (erste Provider-Hops, `ip` maskiert wie `62.155.245.x`) oder `"self"` (eigene öffentliche IP).
+  Solche Hops haben geantwortet und zählen nicht als stumm.
 
 ## Sammeldatei `peerpressure-batch` (mehrere Ziele)
 
