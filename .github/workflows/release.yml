@@ -1,0 +1,48 @@
+# Baut bei einem Versions-Tag (z. B. v0.1.0) das Download-Paket des Mess-Tools und haengt es
+# an ein GitHub-Release. Der Tag muss zur Version in tool/PeerPressure.ps1 passen.
+#   git tag v0.1.0 && git push origin v0.1.0
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Tool-Paket veroeffentlichen
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Daten pruefen
+        run: npm run validate:data
+      - name: Pester-Tests
+        shell: powershell
+        run: .\scripts\test-tool.ps1 -Install
+      - name: Paket bauen
+        shell: powershell
+        run: .\scripts\package-tool.ps1 -Version '${{ github.ref_name }}'
+      - name: Release anlegen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cat > notes.md <<EOF
+          Mess-Tool für Windows, Version ${TAG#v}.
+
+          **Download:** \`PeerPressure.zip\` entpacken, \`PeerPressure-starten.cmd\` doppelklicken.
+          Enthält das Skript, die Anleitung und eine Kopie der Daten (Netze, Spiele).
+          Die Ergebnisse bleiben auf deinem PC; öffne die \`.json\`-Datei im Analyzer.
+
+          Prüfsumme (SHA256): siehe \`PeerPressure.zip.sha256\`.
+          EOF
+          gh release create "$TAG" dist-release/PeerPressure.zip dist-release/PeerPressure.zip.sha256 \
+            --title "Mess-Tool $TAG" --notes-file notes.md

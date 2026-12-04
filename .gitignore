@@ -10,3 +10,4 @@ Thumbs.db
 tool/results/
 peerpressure-*.json
 !site/tests/fixtures/**
+dist-release/
