@@ -10,7 +10,7 @@
  */
 import { classifyIp, isLocalIp } from './ip.ts';
 import type { Hop, Trace } from './model.ts';
-import type { NetInfo, NetworkDb } from './networks.ts';
+import type { NetInfo, NetworkDb, NetworkIssue } from './networks.ts';
 import { round1 } from './util.ts';
 
 /** Alle Schwellwerte an einer Stelle, damit sie leicht angepasst werden koennen. */
@@ -61,7 +61,9 @@ export type FindingCode =
   | 'few_samples'
   | 'tcp_ok'
   | 'tcp_loss'
-  | 'no_as_info';
+  | 'no_as_info'
+  | 'target_network'
+  | 'known_issue';
 
 export interface Finding {
   code: FindingCode;
@@ -69,6 +71,8 @@ export interface Finding {
   /** Betroffene Hop-Nummern, falls zutreffend. */
   hops?: number[];
   params: Record<string, string | number | null>;
+  /** Bei 'known_issue': der Eintrag aus networks.json (mit Quellen). */
+  issue?: NetworkIssue;
 }
 
 export interface HopAssessment {
@@ -372,6 +376,34 @@ export function analyze(trace: Trace, opts: AnalyzeOptions = {}): Analysis {
     (verdict === 'handover' && (!networks?.from || !networks?.to));
   if (needsAs && !hops.some((h) => h.asn !== null)) {
     findings.push({ code: 'no_as_info', severity: 'info', params: {} });
+  }
+
+  // Hinweise aus den gepflegten Daten (networks.json).
+  const db = opts.networks;
+  if (db && targetNet?.id) {
+    const e = db.entry(targetNet.id);
+    if (e) {
+      findings.push({
+        code: 'target_network',
+        severity: 'info',
+        params: { network: e.id, name: e.name, type: e.type, asnStatus: e.asnStatus ?? null },
+      });
+    }
+  }
+  if (db) {
+    const pathIds = new Set(nets.map((n) => n?.id).filter((id): id is string => !!id));
+    for (const id of pathIds) {
+      for (const issue of db.entry(id)?.issues ?? []) {
+        const partner = issue.with?.find((w) => pathIds.has(w)) ?? null;
+        if (issue.with?.length && !partner) continue; // betrifft ein Netz, das hier nicht im Pfad ist
+        findings.push({
+          code: 'known_issue',
+          severity: 'info',
+          params: { network: id, with: partner, since: issue.since ?? null, until: issue.until ?? null },
+          issue,
+        });
+      }
+    }
   }
 
   findings.sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]);

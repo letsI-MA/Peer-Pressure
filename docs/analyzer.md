@@ -31,6 +31,23 @@ Schwellwerte stehen zentral in `THRESHOLDS` (`analyze.ts`).
    öffentlicher Hop bestimmt das Provider-Netz (AS aus Log oder rDNS-Domain
    aus `data/asn.json`); CGNAT (100.64/10) gehört zum Provider.
 
+## Netze benennen
+
+Reihenfolge (`networks.ts`, `lookup.ts`):
+
+1. **AS aus dem Log** (mtr `-z`, eigenes Tool)
+2. **lokales Mapping** aus `data/networks.json`: rDNS-Domain, dann IP-Range
+3. **nur mit Opt-in:** RIPEstat Data API (`prefix-overview`) direkt aus dem
+   Browser. `lookupCandidates()` liefert vorab die Liste der IPs, die gesendet
+   würden – die UI zeigt sie vor der Zustimmung. Ausgeschlossen sind private,
+   CGNAT-, Link-Local-Adressen, die eigene IP (`exclude`) und maskierte Hops.
+   Cache nur im Speicher.
+
+Ist ein beteiligtes Netz in `networks.json` bekannt, erscheinen Hinweise:
+`target_network` (Zielnetz benannt, inkl. Verifizierungsstatus) und
+`known_issue` (bekanntes Problem eines Netzes, ggf. nur in Kombination mit
+einem anderen Netz im selben Pfad – mit Quellen und Datum).
+
 ## Ergebnis (`verdict`)
 
 | Code             | Bedeutung                                                     |
@@ -50,7 +67,14 @@ Schwellwerte stehen zentral in `THRESHOLDS` (`analyze.ts`).
 
 `persistent_loss`, `ratelimit`, `silent_hops`, `target_no_icmp`,
 `loss_only_at_target`, `jitter`, `home_latency`, `few_samples`, `tcp_ok`,
-`tcp_loss`, `no_as_info` – jeweils mit `params` für die Übersetzung.
+`tcp_loss`, `no_as_info`, `target_network`, `known_issue` – jeweils mit
+`params` für die Übersetzung (`known_issue` zusätzlich mit `issue` samt Quellen).
+
+## Mehrere Ziele
+
+`parseTraces()` liest Sammeldateien des Tools (`peerpressure-batch`), z. B.
+Spielserver + Vergleichsziel. Jeder Trace wird einzeln mit `analyze()`
+ausgewertet; `trace.meta.targetRole` ist `game` oder `reference`.
 
 ## Anonymisierung
 

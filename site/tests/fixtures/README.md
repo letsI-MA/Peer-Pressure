@@ -18,3 +18,4 @@ belegen nichts über reale Netze oder Provider.
 | pathping-en-ok.txt             | pathping (EN) | alles ok, -n, stummer Hop             |
 | peerpressure-ok.json           | eigenes Tool  | alles ok, mit TCP-Messung             |
 | peerpressure-no-icmp-tcp.json  | eigenes Tool  | Ziel ohne ICMP, TCP ok                |
+| peerpressure-batch.json        | eigenes Tool  | Sammeldatei: Spielziel + Vergleichsziel 1.1.1.1 |

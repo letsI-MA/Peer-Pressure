@@ -1,0 +1,40 @@
+{
+  "format": "peerpressure-batch",
+  "version": 1,
+  "tool": { "name": "PeerPressure", "version": "0.1.0" },
+  "traces": [
+    {
+      "format": "peerpressure-trace",
+      "version": 1,
+      "startedAt": "2026-11-30T21:00:05+01:00",
+      "durationSec": 300,
+      "intervalMs": 1000,
+      "anonymized": false,
+      "target": { "ip": "88.198.10.20", "host": null, "port": 7777, "protocol": "TCP", "gameId": null, "process": "SomeGame.exe", "role": "game" },
+      "asLookup": true,
+      "hops": [
+        { "hop": 1, "ip": "192.168.178.1", "host": "fritz.box", "asn": null, "sent": 300, "recv": 300, "lossPct": 0, "last": 1, "best": 0, "avg": 1, "worst": 4, "stdev": 0.5 },
+        { "hop": 2, "ip": "62.155.243.55", "host": null, "asn": 3320, "asName": "DTAG Deutsche Telekom AG", "sent": 300, "recv": 300, "lossPct": 0, "last": 9, "best": 7, "avg": 9, "worst": 18, "stdev": 1.0 },
+        { "hop": 3, "ip": "62.115.114.88", "host": null, "asn": 1299, "asName": "TWELVE99 Arelion", "sent": 300, "recv": 279, "lossPct": 7, "last": 12, "best": 10, "avg": 13, "worst": 44, "stdev": 3.9 },
+        { "hop": 4, "ip": "88.198.10.20", "host": null, "asn": 24940, "asName": "HETZNER-AS", "sent": 300, "recv": 279, "lossPct": 7, "last": 19, "best": 17, "avg": 20, "worst": 51, "stdev": 4.1 }
+      ],
+      "tcp": null
+    },
+    {
+      "format": "peerpressure-trace",
+      "version": 1,
+      "startedAt": "2026-11-30T21:05:09+01:00",
+      "durationSec": 300,
+      "intervalMs": 1000,
+      "anonymized": false,
+      "target": { "ip": "1.1.1.1", "host": "one.one.one.one", "port": null, "protocol": null, "gameId": null, "process": null, "role": "reference" },
+      "asLookup": true,
+      "hops": [
+        { "hop": 1, "ip": "192.168.178.1", "host": "fritz.box", "asn": null, "sent": 300, "recv": 300, "lossPct": 0, "last": 1, "best": 0, "avg": 1, "worst": 3, "stdev": 0.4 },
+        { "hop": 2, "ip": "62.155.243.55", "host": null, "asn": 3320, "asName": "DTAG Deutsche Telekom AG", "sent": 300, "recv": 300, "lossPct": 0, "last": 9, "best": 7, "avg": 9, "worst": 17, "stdev": 0.9 },
+        { "hop": 3, "ip": "1.1.1.1", "host": "one.one.one.one", "asn": 13335, "asName": "CLOUDFLARENET", "sent": 300, "recv": 300, "lossPct": 0, "last": 10, "best": 9, "avg": 10, "worst": 16, "stdev": 0.8 }
+      ],
+      "tcp": null
+    }
+  ]
+}

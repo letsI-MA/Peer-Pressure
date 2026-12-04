@@ -6,10 +6,27 @@ import { num, round1 } from '../util.ts';
 
 export const PEERPRESSURE_FORMAT = 'peerpressure-trace';
 export const PEERPRESSURE_VERSION = 1;
+/** Sammeldatei: mehrere nacheinander gemessene Ziele (z. B. Spielserver + Vergleichsziel). */
+export const PEERPRESSURE_BATCH_FORMAT = 'peerpressure-batch';
 
 type Json = Record<string, unknown>;
 const isObj = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v);
 const str = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null);
+
+export function looksLikePeerPressureBatch(obj: unknown): boolean {
+  return isObj(obj) && obj.format === PEERPRESSURE_BATCH_FORMAT;
+}
+
+/** Liest eine Sammeldatei. Jeder Eintrag in `traces` ist ein vollstaendiges peerpressure-trace. */
+export function parsePeerPressureBatch(obj: unknown): Trace[] {
+  if (!looksLikePeerPressureBatch(obj)) throw new ParseError('invalid', 'Keine PeerPressure-Sammeldatei');
+  const o = obj as Json;
+  if (o.version !== PEERPRESSURE_VERSION) {
+    throw new ParseError('invalid', `Nicht unterstuetzte Formatversion: ${String(o.version)}`);
+  }
+  if (!Array.isArray(o.traces) || o.traces.length === 0) throw new ParseError('no_hops', '"traces" fehlt oder ist leer');
+  return o.traces.map((t) => parsePeerPressure(t));
+}
 
 export function looksLikePeerPressure(obj: unknown): boolean {
   return isObj(obj) && obj.format === PEERPRESSURE_FORMAT;
@@ -38,6 +55,8 @@ export function parsePeerPressure(obj: unknown): Trace {
     protocol: str(target.protocol),
     gameId: str(target.gameId),
     process: str(target.process),
+    /** "game" = gewaehltes Ziel, "reference" = Vergleichsziel (z. B. 1.1.1.1) */
+    targetRole: str(target.role),
   };
   for (const [k, v] of Object.entries(meta)) if (v !== null) trace.meta[k] = v;
 
@@ -47,6 +66,10 @@ export function parsePeerPressure(obj: unknown): Trace {
     hop.ip = str(raw.ip);
     hop.host = str(raw.host);
     hop.asn = num(raw.asn as number);
+    if (hop.asn !== null) {
+      hop.asnSource = 'log';
+      hop.asName = str(raw.asName);
+    }
     hop.sent = num(raw.sent as number);
     hop.recv = num(raw.recv as number);
     hop.lossPct = round1(num(raw.lossPct as number) ?? 0);

@@ -40,5 +40,23 @@ Ausgabe des Mess-Tools, Eingabe für den Analyzer. Alle Zeiten in Millisekunden.
 | `hops[]`        | ja      | ein Eintrag pro TTL; nicht antwortend: `ip` und `host` = `null`, `recv` = 0 |
 | `tcp`           | nein    | TCP-Connect-Messung zum Zielport, `null` wenn nicht gemessen |
 
+Zusätzliche optionale Felder:
+
+- `target.role`: `"game"` (gewähltes Ziel) oder `"reference"` (Vergleichsziel, z. B. 1.1.1.1)
+- `hops[].asName`: Name des AS, wenn der Nutzer dem AS-Lookup zugestimmt hat
+
+## Sammeldatei `peerpressure-batch` (mehrere Ziele)
+
+Das Tool misst mehrere Ziele **nacheinander** und speichert sie gemeinsam:
+
+```json
+{
+  "format": "peerpressure-batch",
+  "version": 1,
+  "tool": { "name": "PeerPressure", "version": "0.1.0" },
+  "traces": [ { "format": "peerpressure-trace", "version": 1, "...": "..." } ]
+}
+```
+
 Der Name des messenden Rechners und die lokale IP werden bewusst **nicht**
 gespeichert.

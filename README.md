@@ -9,7 +9,7 @@ direkt im Browser aus – ohne dass Daten den eigenen Rechner verlassen.
 |---------|-----------------------------------------------------|
 | `site/` | Webseite (Astro, statisch) inkl. MTR-Analyzer       |
 | `tool/` | Mess-Tool für Windows (PowerShell)                  |
-| `data/` | Gepflegte Daten: Spiele/Dienste, Netze/AS, Provider |
+| `data/` | Gepflegte Daten: Netze/AS (Schwerpunkt), Spiele     |
 | `docs/` | Entwicklerdoku, Roadmap                             |
 
 Der Projektname ist zentral in [`project.config.json`](project.config.json) hinterlegt.
