@@ -42,6 +42,8 @@
     },
     "analyze": "Auswerten",
     "clear": "Leeren",
+    "newAnalysis": "Neue Messung auswerten",
+    "editInput": "Eingabe bearbeiten",
     "resultHeading": "Ergebnis",
     "traceHeading": "Messung {n}: {target}",
     "roleGame": "Gewähltes Ziel",

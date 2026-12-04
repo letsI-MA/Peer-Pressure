@@ -938,3 +938,24 @@ input[type='file'] {
   align-items: flex-start;
   text-align: left;
 }
+
+/* Kopf des Ergebnisses: Ueberschrift + Buttons zurueck zur Eingabe */
+.results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.results-head h2 {
+  margin: 0;
+}
+.results-head .btn-row {
+  margin: 0;
+}
+#analyzer-results {
+  scroll-margin-top: 5rem;
+}
+#analyzer-form {
+  scroll-margin-top: 5rem;
+}

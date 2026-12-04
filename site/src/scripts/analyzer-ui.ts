@@ -409,16 +409,45 @@ function outputField(id: string, label: string, value: string): HTMLElement {
   return h('div', { class: 'field' }, h('div', { class: 'field-head' }, h('label', { for: id }, label), copy), area);
 }
 
+// Eingabe und Ergebnis wechseln sich ab: Nach der Auswertung verschwindet die Eingabekarte,
+// ueber die Buttons im Ergebnis kommt man zurueck.
+function showInput(focus: boolean) {
+  const form = document.getElementById('analyzer-form') as HTMLFormElement | null;
+  const results = document.getElementById('analyzer-results');
+  if (results) results.hidden = true;
+  if (!form) return;
+  form.hidden = false;
+  if (focus) {
+    form.scrollIntoView({ block: 'start' });
+    (document.getElementById('trace-input') as HTMLTextAreaElement | null)?.focus({ preventScroll: true });
+  }
+}
+
+function resultControls(): HTMLElement {
+  const again = h('button', { type: 'button', class: 'btn' }, t('analyzer.newAnalysis'));
+  again.addEventListener('click', () => {
+    (document.getElementById('analyzer-form') as HTMLFormElement | null)?.reset();
+    if (location.hash.startsWith('#beispiel=')) history.replaceState(null, '', location.pathname + location.search);
+    showInput(true);
+  });
+  const edit = h('button', { type: 'button', class: 'btn btn-secondary' }, t('analyzer.editInput'));
+  edit.addEventListener('click', () => showInput(true));
+  return h('div', { class: 'btn-row results-controls' }, again, edit);
+}
+
 function render() {
   const results = document.getElementById('analyzer-results');
   if (!results) return;
   const lookup = lookupBox();
   results.replaceChildren(
-    h('h2', { id: 'result-title' }, t('analyzer.resultHeading')),
+    h('div', { class: 'results-head' }, h('h2', { id: 'result-title' }, t('analyzer.resultHeading')), resultControls()),
     ...state.traces.map((tr, i) => traceSection(tr, i, state.traces.length)),
     ...(lookup ? [lookup] : []),
     shareBox(),
+    resultControls(),
   );
+  const form = document.getElementById('analyzer-form');
+  if (form) form.hidden = true;
   results.hidden = false;
 }
 
@@ -435,12 +464,13 @@ function run(text: string) {
     state.traces = parseTraces(text);
     state.lookupMessage = null;
     render();
-    document.getElementById('analyzer-results')?.focus();
+    const results = document.getElementById('analyzer-results');
+    results?.focus({ preventScroll: true });
+    results?.scrollIntoView({ block: 'start' });
   } catch (e) {
     const code = e instanceof ParseError ? e.code : 'invalid';
+    showInput(false);
     showError(t(`analyzer.error.${code}`));
-    const results = document.getElementById('analyzer-results');
-    if (results) results.hidden = true;
   }
 }
 
