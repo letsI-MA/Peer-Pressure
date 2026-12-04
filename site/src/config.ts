@@ -17,3 +17,8 @@ export function url(path = ''): string {
 
 export const REPO_URL: string = project.repo;
 export const ISSUES_URL = `${project.repo}/issues/new/choose`;
+
+/** Direktlink auf eine Issue-Vorlage aus .github/ISSUE_TEMPLATE/ (z. B. "spiel-melden.yml"). */
+export function issueTemplateUrl(template: string): string {
+  return `${project.repo}/issues/new?template=${encodeURIComponent(template)}`;
+}

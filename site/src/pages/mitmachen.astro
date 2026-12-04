@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ISSUES_URL, REPO_URL, url } from '../config.ts';
+import { REPO_URL, issueTemplateUrl, url } from '../config.ts';
 ---
 <Base
   title="Mitmachen"
@@ -24,7 +24,7 @@ import { ISSUES_URL, REPO_URL, url } from '../config.ts';
           Programmname, Protokoll, Ports und – falls bekannt – Server-Adressen eines Spiels. Das Mess-Tool erstellt dir
           dafür auf Wunsch einen fertigen Vorschlag, den du nur noch einfügen musst.
         </p>
-        <a class="btn btn-small" href={ISSUES_URL} rel="noopener">Spiel melden</a>
+        <a class="btn btn-small" href={issueTemplateUrl('spiel-melden.yml')} rel="noopener">Spiel melden</a>
       </section>
       <section class="card">
         <h2>Netz-Info melden</h2>
@@ -32,12 +32,12 @@ import { ISSUES_URL, REPO_URL, url } from '../config.ts';
           Ein Netz fehlt, eine AS-Nummer ist unbekannt oder es gibt eine belegte Info zu einem Engpass zwischen zwei
           Netzen? Bitte immer mit Quelle.
         </p>
-        <a class="btn btn-small" href={ISSUES_URL} rel="noopener">Netz melden</a>
+        <a class="btn btn-small" href={issueTemplateUrl('netz-melden.yml')} rel="noopener">Netz melden</a>
       </section>
       <section class="card">
         <h2>Fehler in den Daten</h2>
         <p>Etwas stimmt nicht mehr, ein Link ist tot oder eine Angabe veraltet? Sag Bescheid.</p>
-        <a class="btn btn-small" href={ISSUES_URL} rel="noopener">Fehler melden</a>
+        <a class="btn btn-small" href={issueTemplateUrl('daten-fehler.yml')} rel="noopener">Fehler melden</a>
       </section>
     </div>
 

@@ -13,6 +13,7 @@ interface GameEntry {
   connections?: Array<{ protocol: string; ports?: string; purpose?: string; status?: string }>;
   servers?: Array<{ region: string; ips?: string[]; ranges?: string[]; note?: Record<string, string> }>;
   networks?: string[];
+  observations?: Array<{ date: string; method: string; summary: Record<string, string> }>;
   todo?: string[];
   sources?: Array<{ url: string; title?: string; date: string }>;
 }
@@ -72,11 +73,20 @@ const dateDe = (d: string) => d.split('-').reverse().join('.');
                   {(n.asn ?? []).length > 0 ? (n.asn ?? []).map((a) => `AS${a}`).join(', ') : '–'}{' '}
                   {n.asnStatus === 'unverified' && <span class="badge is-warn">zu verifizieren</span>}
                 </td>
-                <td>{(n.rdns ?? []).length > 0 ? (n.rdns ?? []).map((d) => <code>{`*.${d}`}</code>) : '–'}</td>
+                <td>
+                  {(n.rdns ?? []).map((d) => <code>{`*.${d}`}</code>)}
+                  {(n.ranges ?? []).length > 0 && (
+                    <details>
+                      <summary>{(n.ranges ?? []).length} IP-Bereiche</summary>
+                      {(n.ranges ?? []).map((r) => <code>{r}</code>)}
+                    </details>
+                  )}
+                  {(n.rdns ?? []).length === 0 && (n.ranges ?? []).length === 0 && '–'}
+                </td>
                 <td>{n.notes?.de ?? ''}</td>
                 <td>
-                  {(n.sources ?? []).map((s) => (
-                    <a href={s.url} rel="noopener">{s.title ?? 'Quelle'}</a>
+                  {(n.sources ?? []).map((s, i) => (
+                    <>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.title ?? 'Quelle'}</a></>
                   ))}
                   {(n.sources ?? []).length > 0 && <br />}
                   <small>{(n.sources ?? [])[0] && `Stand ${dateDe(n.sources![0]!.date)}`}</small>
@@ -128,6 +138,7 @@ const dateDe = (d: string) => d.split('-').reverse().join('.');
                 <dd>
                   {c.protocol}{c.ports ? `, Ports ${c.ports}` : ''}{' '}
                   {c.status === 'unverified' && <span class="badge is-warn">zu verifizieren</span>}
+                  {c.status === 'observed' && <span class="badge">beobachtet</span>}
                 </dd>
               </>
             ))}
@@ -147,6 +158,22 @@ const dateDe = (d: string) => d.split('-').reverse().join('.');
                 : <span class="badge is-warn">noch offen</span>}
             </dd>
           </dl>
+          {game.observations?.map((o) => (
+            <p>
+              <span class="badge">beobachtet {dateDe(o.date)}</span>{' '}
+              <small>{o.summary.de}</small>
+            </p>
+          ))}
+          {game.sources?.length ? (
+            <p>
+              <small>
+                Quellen:{' '}
+                {game.sources.map((s) => (
+                  <>{' '}<a href={s.url} rel="noopener">{s.title ?? 'Quelle'}</a> ({dateDe(s.date)})</>
+                ))}
+              </small>
+            </p>
+          ) : null}
           {game.todo?.length ? (
             <p><small>Offen: {game.todo.join(' · ')}</small></p>
           ) : null}
