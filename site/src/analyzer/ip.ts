@@ -59,6 +59,35 @@ export function isLocalIp(ip: string | null | undefined): boolean {
   return c === 'private' || c === 'loopback' || c === 'linklocal';
 }
 
+/** IP als Zahl (fuer Range-Vergleiche). IPv6 mit eingebetteter IPv4 wird nicht unterstuetzt. */
+export function ipToBigInt(ip: string): { version: 4 | 6; value: bigint } | null {
+  const v4 = parseIPv4(ip);
+  if (v4) return { version: 4, value: v4.reduce((acc, p) => (acc << 8n) + BigInt(p), 0n) };
+  if (!isIPv6(ip)) return null;
+  const parts = ip.toLowerCase().split('::');
+  if (parts.length > 2) return null;
+  const head = parts[0] ? parts[0].split(':') : [];
+  const tail = parts.length === 2 && parts[1] ? parts[1].split(':') : [];
+  const missing = 8 - head.length - tail.length;
+  if (parts.length === 2 ? missing < 1 : missing !== 0) return null;
+  const groups = [...head, ...Array<string>(Math.max(0, missing)).fill('0'), ...tail];
+  if (!groups.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return null;
+  return { version: 6, value: groups.reduce((acc, g) => (acc << 16n) + BigInt(Number.parseInt(g, 16)), 0n) };
+}
+
+/** Liegt `ip` im Netz `cidr` (z. B. "80.239.128.0/18" oder "2a01:4f8::/32")? */
+export function inCidr(ip: string, cidr: string): boolean {
+  const [base, lenStr] = cidr.split('/');
+  const a = ipToBigInt(ip);
+  const b = base ? ipToBigInt(base) : null;
+  if (!a || !b || a.version !== b.version) return false;
+  const bits = a.version === 4 ? 32 : 128;
+  const len = lenStr === undefined ? bits : Number(lenStr);
+  if (!Number.isInteger(len) || len < 0 || len > bits) return false;
+  const shift = BigInt(bits - len);
+  return a.value >> shift === b.value >> shift;
+}
+
 /** Letzten Teil einer IP maskieren, z. B. 62.155.243.55 -> 62.155.243.x */
 export function maskIp(ip: string): string {
   const v4 = parseIPv4(ip);

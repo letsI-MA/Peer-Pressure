@@ -1,0 +1,127 @@
+{
+  "$schema": "./schema/networks.schema.json",
+  "updated": "2026-12-04",
+  "networks": [
+    {
+      "id": "telekom",
+      "name": "Deutsche Telekom",
+      "type": "isp",
+      "country": "DE",
+      "asn": [3320],
+      "asnStatus": "verified",
+      "rdns": ["dtag.de", "t-ipconnect.de"],
+      "sources": [{ "url": "https://www.peeringdb.com/asn/3320", "title": "PeeringDB AS3320", "date": "2026-12-04" }]
+    },
+    {
+      "id": "vodafone-de",
+      "name": "Vodafone Deutschland",
+      "type": "isp",
+      "country": "DE",
+      "asn": [3209],
+      "asnStatus": "verified",
+      "sources": [{ "url": "https://www.peeringdb.com/asn/3209", "title": "PeeringDB AS3209", "date": "2026-12-04" }]
+    },
+    {
+      "id": "vodafone-kabel",
+      "name": "Vodafone Kabel Deutschland",
+      "type": "isp",
+      "country": "DE",
+      "asn": [31334],
+      "asnStatus": "verified",
+      "sources": [{ "url": "https://www.peeringdb.com/asn/31334", "title": "PeeringDB AS31334", "date": "2026-12-04" }]
+    },
+    {
+      "id": "o2-de",
+      "name": "Telefónica Germany (O2)",
+      "type": "isp",
+      "country": "DE",
+      "asn": [6805],
+      "asnStatus": "verified",
+      "sources": [{ "url": "https://www.peeringdb.com/asn/6805", "title": "PeeringDB AS6805", "date": "2026-12-04" }]
+    },
+    {
+      "id": "1und1-versatel",
+      "name": "1&1 Versatel",
+      "type": "isp",
+      "country": "DE",
+      "asn": [8881],
+      "asnStatus": "verified",
+      "sources": [{ "url": "https://www.peeringdb.com/asn/8881", "title": "PeeringDB AS8881", "date": "2026-12-04" }]
+    },
+    {
+      "id": "arelion",
+      "name": "Arelion (ehem. Telia Carrier)",
+      "type": "carrier",
+      "asn": [1299],
+      "asnStatus": "verified",
+      "rdns": ["twelve99.net", "telia.net"],
+      "sources": [{ "url": "https://www.peeringdb.com/asn/1299", "title": "PeeringDB AS1299", "date": "2026-12-04" }]
+    },
+    {
+      "id": "lumen",
+      "name": "Lumen (ehem. Level 3)",
+      "type": "carrier",
+      "asn": [3356],
+      "asnStatus": "verified",
+      "rdns": ["level3.net"],
+      "sources": [{ "url": "https://www.peeringdb.com/asn/3356", "title": "PeeringDB AS3356", "date": "2026-12-04" }]
+    },
+    {
+      "id": "cogent",
+      "name": "Cogent",
+      "type": "carrier",
+      "asn": [174],
+      "asnStatus": "verified",
+      "rdns": ["cogentco.com"],
+      "sources": [{ "url": "https://www.peeringdb.com/asn/174", "title": "PeeringDB AS174", "date": "2026-12-04" }]
+    },
+    {
+      "id": "ntt",
+      "name": "NTT",
+      "type": "carrier",
+      "asn": [2914],
+      "asnStatus": "verified",
+      "rdns": ["ntt.net"],
+      "sources": [{ "url": "https://www.peeringdb.com/asn/2914", "title": "PeeringDB AS2914", "date": "2026-12-04" }]
+    },
+    {
+      "id": "hurricane-electric",
+      "name": "Hurricane Electric",
+      "type": "carrier",
+      "asn": [6939],
+      "asnStatus": "verified",
+      "rdns": ["he.net"],
+      "sources": [{ "url": "https://www.peeringdb.com/asn/6939", "title": "PeeringDB AS6939", "date": "2026-12-04" }]
+    },
+    {
+      "id": "hetzner",
+      "name": "Hetzner Online",
+      "type": "hoster",
+      "country": "DE",
+      "asn": [24940],
+      "asnStatus": "verified",
+      "rdns": ["hetzner.com", "your-server.de"],
+      "sources": [{ "url": "https://www.peeringdb.com/asn/24940", "title": "PeeringDB AS24940", "date": "2026-12-04" }]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "type": "cloud",
+      "asn": [15169],
+      "asnStatus": "verified",
+      "rdns": ["1e100.net"],
+      "sources": [{ "url": "https://www.peeringdb.com/asn/15169", "title": "PeeringDB AS15169", "date": "2026-12-04" }]
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "type": "cdn",
+      "asn": [13335],
+      "asnStatus": "verified",
+      "notes": {
+        "de": "CDN- und DNS-Anbieter. Verbindungen hierhin sind meist Launcher, Updates oder Webinhalte – selten der eigentliche Spielserver."
+      },
+      "sources": [{ "url": "https://www.peeringdb.com/asn/13335", "title": "PeeringDB AS13335", "date": "2026-12-04" }]
+    }
+  ]
+}

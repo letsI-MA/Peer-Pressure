@@ -17,8 +17,12 @@ export interface Hop {
   host: string | null;
   /** IP-Adresse, falls bekannt. */
   ip: string | null;
-  /** Autonomes System (z. B. 3320), falls im Log enthalten. */
+  /** Autonomes System (z. B. 3320), falls im Log enthalten oder nachgeschlagen. */
   asn: number | null;
+  /** Name des AS, falls bekannt (eigenes Tool oder Online-Lookup). */
+  asName?: string | null;
+  /** Herkunft von `asn`: aus dem Log oder per Opt-in-Lookup ergaenzt. */
+  asnSource?: 'log' | 'lookup';
   /** Gesendete Pakete. */
   sent: number | null;
   /** Empfangene Antworten. */

@@ -6,10 +6,10 @@ export function fixture(name: string): string {
   return readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
 }
 
-const asnJson = JSON.parse(readFileSync(new URL('../../data/asn.json', import.meta.url), 'utf8')) as {
-  networks: NetworkEntry[];
-};
-export const networks = networkDbFromJson(asnJson);
+export const networksJson = JSON.parse(
+  readFileSync(new URL('../../data/networks.json', import.meta.url), 'utf8'),
+) as { networks: NetworkEntry[] };
+export const networks = networkDbFromJson(networksJson);
 
 /** Kompakter Trace-Builder fuer synthetische Faelle: [ip|host, asn, lossPct, avg, stdev] */
 export function mkTrace(rows: Array<[string | null, number | null, number, number?, number?]>): Trace {
